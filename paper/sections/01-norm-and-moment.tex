@@ -1,0 +1,62 @@
+\section{The norm and a one-sided moment}\label{s:intro}
+
+Let $R$ be a positive integer and put
+\[
+ (T_R)_{jk}=
+ \begin{cases}
+  (j-k)^{-1}& j\ne k,\\
+  0 & j=k,
+ \end{cases}
+ \qquad 0\le j,k<R.
+\]
+The operator norm is taken on $\C^R$ with its Euclidean norm.
+This skew-symmetric Toeplitz matrix occurs in Hilbert's inequality with a difference in the denominator. The positive Hankel matrix with entries $1/(j+k+1)$ has a different spectral problem. We use natural logarithms.
+
+Preissmann and L\'ev\^eque \cite[Section 2.1]{PL} give bounds of the form
+\[
+ \frac{a}{R}<\pi-\norm{T_R}<b\,\frac{\log R}{R}\qquad(R\ge2)
+\]
+with $a,b>0$. They attribute to Preissmann in his 1985 thesis, and independently to Montgomery, the conjecture that the deficit is asymptotic to a positive multiple of $(\log R)/R$.
+We prove the following result.
+
+\begin{theorem}\label{t:main}
+For the matrices $T_R$ defined above,
+\[
+ \lim_{R\to\infty}\frac{R}{\log R}\bigl(\pi-\norm{T_R}\bigr)=\frac{2}{\pi}.
+\]
+Equivalently, if $\ii\mu_R$ is the eigenvalue of $T_R$ of largest imaginary part, then
+$\pi-\mu_R\sim (2/\pi)(\log R)/R$.
+\end{theorem}
+
+The proof has two independent analytic parts. To obtain a small deficit, an extremal polynomial must place most of its mass just to the right of a discontinuity. Its degree limits how abruptly its modulus can increase from the left.
+Section~\ref{s:lower} makes this obstruction quantitative. Section~\ref{s:upper} constructs polynomials with the required asymmetry.
+Both arguments yield $2/\pi$.
+
+\subsection{The variational formula}
+For $v=(v_0,\ldots,v_{R-1})\in\C^R$ write
+\[
+ P_v(t)=\sum_{j=0}^{R-1}v_j\ee^{-\ii jt},\qquad
+ \Lag(v)=\mn\int_0^{2\pi}t\,\abs{P_v(t)}^2\dd t .
+\]
+The inner product is conjugate-linear in the first argument. We normalize integration over the period so that Parseval's formula reads $(2\pi)^{-1}\int_0^{2\pi}|P_v(t)|^2\dd t=\norm v^2$.
+
+\begin{proposition}\label{p:ray}
+The norm deficit satisfies
+\begin{equation}\label{e:variational}
+ \gap_R:=\pi-\norm{T_R}=\min_{\norm v=1}\Lag(v).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For an integer $k\ne0$, integration by parts gives
+\[
+ \mn\int_0^{2\pi}(\pi-t)\ee^{\ii kt}\dd t=\frac{\ii}{k}.
+\]
+The mean at $k=0$ is zero. Expanding the square gives
+\begin{equation}\label{e:form}
+ \langle v,\ii T_R v\rangle
+ =\mn\int_0^{2\pi}(\pi-t)|P_v(t)|^2\dd t
+ =\pi\norm v^2-\Lag(v).
+\end{equation}
+The matrix $\ii T_R$ is Hermitian. Complex conjugation takes each of its eigenspaces to the eigenspace with the opposite eigenvalue, so the largest eigenvalue is $\norm{T_R}$.
+This proves \eqref{e:variational} and also gives $\mu_R=\norm{T_R}$.
+\end{proof}

@@ -1,0 +1,89 @@
+{
+  "modules": [
+    {
+      "module": "SkewHilbert.Definitions",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SkewHilbert.Reduction",
+      "imports": [
+        "SkewHilbert.Definitions"
+      ]
+    },
+    {
+      "module": "SkewHilbert.Moments",
+      "imports": [
+        "SkewHilbert.Reduction"
+      ]
+    },
+    {
+      "module": "SkewHilbert.LowerBound",
+      "imports": [
+        "SkewHilbert.Moments"
+      ]
+    },
+    {
+      "module": "SkewHilbert.LogPhase",
+      "imports": [
+        "SkewHilbert.Moments"
+      ]
+    },
+    {
+      "module": "SkewHilbert.Sampling",
+      "imports": [
+        "SkewHilbert.LowerBound",
+        "SkewHilbert.LogPhase"
+      ]
+    },
+    {
+      "module": "SkewHilbert.LeadingConstant",
+      "imports": [
+        "SkewHilbert.Sampling"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SpectralEdge",
+      "imports": [
+        "SkewHilbert.LeadingConstant"
+      ]
+    },
+    {
+      "module": "SkewHilbert",
+      "imports": [
+        "SkewHilbert.SpectralEdge"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "SkewHilbert"
+      ]
+    },
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "OMA.solution",
+    "HilbertEdge.step1",
+    "HilbertEdge.step2",
+    "HilbertEdge.peak",
+    "HilbertEdge.peak_uniform",
+    "HilbertEdge.step3",
+    "HilbertEdge.shift_eq",
+    "HilbertEdge.negFourier",
+    "HilbertEdge.sampled_neg",
+    "HilbertEdge.step4",
+    "HilbertEdge.ratio_one",
+    "HilbertEdge.exact_equivalence",
+    "HilbertEdge.leading_constant",
+    "HilbertEdge.imaginary",
+    "HilbertEdge.top_eigenvalue",
+    "HilbertEdge.eigenvalue_limit"
+  ]
+}

@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The sharp norm deficit of the finite skew Hilbert matrix
+  description: For the zero-diagonal matrix with off-diagonal entries 1/(j-k), the limit of R times
+    its norm deficit divided by log R is 2/pi. The same limit holds for the deficit of the largest
+    imaginary part of an eigenvalue.
+  authors:
+    - yxchen-leo
+  license: Apache-2.0
+  responsible_maintainers:
+    - yxchen-leo
+sources:
+  - title: The sharp norm deficit of the finite skew Hilbert matrix
+    authors:
+      - Chen Yanxi
+    type: article
+    id: output/pdf/SkewHilbertNorm.pdf
+    relationship: formalizes
+    note: Manuscript version 1.0.0. The article is separate from the software license. See the statement
+      map below.
+  - title: OEIS A076823, comment on the Montgomery conjecture
+    id: https://oeis.org/A076823
+    type: web-post
+    relationship: formalizes
+    note: The conjecture in the comment concerns a skew matrix. It is distinct from the sequence
+      definition.
+  - title: On generalized weighted Hilbert matrices
+    authors:
+      - E. Preissmann
+      - O. Lévêque
+    id: https://doi.org/10.2140/pjm.2013.265.199
+    type: article
+    location: Section 2.1
+    relationship: background
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/124023
+    relationship: adapts
+    note: Problem statement.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/275806
+    relationship: adapts
+    note: Target coefficient and reduction. Includes substantive Rayleigh and Fourier proofs.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/293679
+    relationship: builds-on
+    note: Separate platform submission for the existential formulation.
+  - id: https://github.com/yxchen-leo/open-math-agents/tree/45cd8c20a88e1f34f8cac77503832a913a758e36/research/oeis-a076823/
+    relationship: builds-on
+    note: Standalone predecessor. The present edition reorganizes its code into modules, upgrades
+      Lean and adds the paper-specific interface. See docs/contributions.md.
+classification:
+  arxiv:
+    - math.SP
+    - math.CA
+  msc2020:
+    - 47B35
+    - 15A60
+    - 42A05
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - GPT-6
+      tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
+        separate credit.
+  notes: OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature
+    searches and manuscript drafting. Earlier contributions are documented in the sources and docs/contributions.md.
+status:
+  scope: Theorem 1.1 including the sharp coefficient, the equivalent asymptotic and the top imaginary
+    eigenvalue formulation. The three intentional proof obligations in Challenge.lean are separate
+    from the solution and excluded from the proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: SkewHilbertClaim.norm_limit
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: SkewHilbertClaim.spectral_edge
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: SkewHilbertClaim.eigenvalue_limit
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+fidelity:
+  divergences: The matrix norm is the Euclidean operator norm over the complex numbers. LeadingConstant
+    makes the existential coefficient explicit. SpectralEdge proves the eigenvalue formulation.
+    The table uses rational computation independently of Lean. No further asymptotic term is claimed.
+review:
+  status: agent-reviewed
+  notes: Reconstruction and statement checks by Codex. Independent mathematical review and priority
+    assessment remain open.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Theorem 1.1, norm limit
+      lean: SkewHilbertClaim.norm_limit
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, spectral endpoint
+      lean: SkewHilbertClaim.spectral_edge
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, eigenvalue limit
+      lean: SkewHilbertClaim.eigenvalue_limit
+      module: lean/Solution.lean
+      status: proved
+    - source: Original existential formulation in the A076823 comment
+      lean: OMA.solution
+      module: lean/SkewHilbert/Sampling.lean
+      status: proved
+    - source: Section 1, Rayleigh inequality
+      lean: HilbertEdge.step1
+      module: lean/SkewHilbert/Reduction.lean
+      status: proved
+    - source: Section 1, Fourier identity
+      lean: HilbertEdge.step2
+      module: lean/SkewHilbert/Reduction.lean
+      status: proved
+    - source: Section 2, rectangle estimate
+      lean: HilbertEdge.peak
+      module: lean/SkewHilbert/LowerBound.lean
+      status: proved
+    - source: Section 2, uniform form
+      lean: HilbertEdge.peak_uniform
+      module: lean/SkewHilbert/LowerBound.lean
+      status: proved
+    - source: Section 2, lower bound on the deficit
+      lean: HilbertEdge.step3
+      module: lean/SkewHilbert/LowerBound.lean
+      status: proved
+    - source: Section 3, contour shift
+      lean: HilbertEdge.shift_eq
+      module: lean/SkewHilbert/LogPhase.lean
+      status: proved
+    - source: Section 3, negative Fourier mass
+      lean: HilbertEdge.negFourier
+      module: lean/SkewHilbert/LogPhase.lean
+      status: proved
+    - source: Section 3, sampling estimate
+      lean: HilbertEdge.sampled_neg
+      module: lean/SkewHilbert/Sampling.lean
+      status: proved
+    - source: Section 3, trial vector estimate
+      lean: HilbertEdge.step4
+      module: lean/SkewHilbert/Sampling.lean
+      status: proved
+    - source: Theorem 1.1, ratio tending to one
+      lean: HilbertEdge.ratio_one
+      module: lean/SkewHilbert/LeadingConstant.lean
+      status: proved
+    - source: Theorem 1.1, equivalent asymptotic
+      lean: HilbertEdge.exact_equivalence
+      module: lean/SkewHilbert/LeadingConstant.lean
+      status: proved
+    - source: Theorem 1.1, explicit limit
+      lean: HilbertEdge.leading_constant
+      module: lean/SkewHilbert/LeadingConstant.lean
+      status: proved
+    - source: Spectrum of T
+      lean: HilbertEdge.imaginary
+      module: lean/SkewHilbert/SpectralEdge.lean
+      status: proved
+    - source: Largest imaginary part
+      lean: HilbertEdge.top_eigenvalue
+      module: lean/SkewHilbert/SpectralEdge.lean
+      status: proved
+    - source: Theorem 1.1, eigenvalue formulation
+      lean: HilbertEdge.eigenvalue_limit
+      module: lean/SkewHilbert/SpectralEdge.lean
+      status: proved
+    - source: Section 4, finite table
+      status: not-formalized
+      note: Independent integer and rational checks in computations/finite.py.
+acknowledgements: deandradep-byte (formal statement), dzako (proposed coefficient, reduction and
+  first steps), nixhound (order estimate).
+repository:
+  role: substantive-development

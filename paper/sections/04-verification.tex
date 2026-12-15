@@ -1,0 +1,57 @@
+\section{Finite sections and verification}\label{s:check}
+
+\subsection{An exact finite check}
+The scaled deficit converges slowly in the range examined by Preissmann and L\'ev\^eque \cite[Figure 1]{PL}.
+The following values serve as a check on the choice of matrix, logarithm and Fourier normalization.
+Each entry has been rounded down, with an error strictly smaller than one unit in the last place.
+\begin{center}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$R$ & $\norm{T_R}$ & $R(\pi-\norm{T_R})/\log R$\\
+\midrule
+8   & 2.3542933667 & 3.028887\\
+32  & 2.8958381750 & 2.269112\\
+64  & 3.0080543908 & 2.054986\\
+128 & 3.0697950660 & 1.894071\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is a way to verify the table using only integer and rational arithmetic.
+For a proposed endpoint $t$, equip polynomials of degree less than $R$ with the Hermitian form having Gram matrix $L_0(tI-\ii T_R)$ in the monomial basis, where $L_0$ clears the denominators.
+Write $D_j$ for the leading minor of size $j$, with $D_0=1$. As long as the relevant proper leading minors are positive, let $p_m$ be the monic polynomial of degree $m$ orthogonal to lower powers. Put $p_m^*(z)=z^m\overline{p_m(1/\bar z)}$ and $E_m=\langle p_m,p_m\rangle=D_{m+1}/D_m$.
+Toeplitz symmetry gives
+\[
+ \langle z^j,p_m^*\rangle=\overline{\langle z^{m-j},p_m\rangle}\quad(0\le j\le m).
+\]
+The form is unchanged by a common shift of the two arguments within the degree range, and reversal with conjugation preserves the squared norm. For $0\le m\le R-2$ both $zp_m$ and $p_m^*$ are orthogonal to $z,\ldots,z^m$. With $b_m=\langle 1,zp_m\rangle$, orthogonalization gives
+\[
+ p_{m+1}=zp_m-\frac{b_m}{E_m}p_m^*,\qquad
+ E_{m+1}=E_m-\frac{|b_m|^2}{E_m}.
+\]
+The file \tx{finite.py} works with $D_m p_m$ and $D_m b_m$ and checks exact divisibility at every step. For each row it checks positivity of every proper leading minor at both endpoints and opposite signs of the full determinant, negative at the lower endpoint. Sylvester's criterion then places $\norm{T_R}$ strictly between the two endpoints.
+The last column uses the alternating series for $\arctan$ in Machin's formula for $\pi$, and the positive series for $\log 2=2\operatorname{arctanh}(1/3)$ with a geometric tail bound. Theorem~\ref{t:main} is independent of these computations.
+
+\subsection{Formal proof and sources}
+The \href{https://github.com/yxchen-leo/skew-hilbert-norm}{Lean formalization} uses Mathlib. Its proof of the limit is independent of the finite checks.
+In the namespace \tx{HilbertEdge}, the following declarations locate the main arguments.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declarations\\
+\midrule
+Rayleigh bound and Fourier identity & \tx{step1}, \tx{step2}\\
+Rectangle and uniform bound & \tx{peak}, \tx{peak\_uniform}, \tx{step3}\\
+Deformation and sampling & \tx{shift\_eq}, \tx{negFourier}, \tx{sampled\_neg}\\
+Trial vector and asymptotics & \tx{step4}, \tx{exact\_equivalence}, \tx{leading\_constant}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two declarations in the final row are in \tx{LeadingConstant.lean}. They state the asymptotic equivalent with its explicit constant and the limit in Theorem~\ref{t:main}. The file \tx{Sampling.lean} also proves the formulation with an unspecified positive constant.
+The formal argument estimates the two ends of the spectrum by reflection and uses a slightly larger constant in the smoothing error. The file \tx{SpectralEdge.lean} also treats the eigenvalue formulation. For every $R\ge1$, \tx{imaginary} and \tx{top\_eigenvalue} show that the spectrum lies on the imaginary axis and has top point $\ii\norm{T_R}$. The declaration \tx{eigenvalue\_limit} gives the limit for these imaginary parts.
+
+\subsection*{Attribution and use of computational tools}
+The problem was located through the comment on OEIS A076823 \cite{OEIS} and the formal statement contributed by \tx{deandradep-byte} \cite{statement}.
+The target constant $2/\pi$, the reduction to two analytic estimates, and formal proofs of the Rayleigh and Fourier identities were given by \tx{dzako} \cite{dzako}. The code adapts those contributions. An earlier estimate for the order of the deficit was recorded by \tx{nixhound} \cite{nix}. The two estimates in Sections~\ref{s:lower} and~\ref{s:upper} complete the reduction. The formal solution and its source history are recorded in \cite{formal}.
+OpenAI Codex (GPT-6) was used extensively to develop the proofs, write and check the Lean code, perform computations, search the literature and draft this paper. The attached verification instructions identify the formal statements and software versions.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
+cff-version: 1.2.0
+message: Cite the manuscript for the mathematical results. Cite this software version for the Lean
+  proofs and computations. See NOTICE for attribution and license scope.
+title: The sharp norm deficit of the finite skew Hilbert matrix (Lean sources and replication material)
+authors:
+  - family-names: Chen
+    given-names: Yanxi
+type: software
+version: 1.0.0
+abstract: The sharp logarithmic deficit of the skew Hilbert matrix and the equivalent spectral statement.
+keywords:
+  - spectral theory
+  - Hilbert inequality
+  - Toeplitz matrices
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: The sharp norm deficit of the finite skew Hilbert matrix
+  authors:
+    - family-names: Chen
+      given-names: Yanxi
+  year: 2026
+  notes: Manuscript, 15 December 2026, version 1.0.0. All rights reserved.
+  url: https://github.com/yxchen-leo/skew-hilbert-norm/blob/main/output/pdf/SkewHilbertNorm.pdf
+license: Apache-2.0
+repository-code: https://github.com/yxchen-leo/skew-hilbert-norm
+date-released: '2026-12-15'
