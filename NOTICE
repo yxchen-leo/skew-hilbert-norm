@@ -1,12 +1,9 @@
 The sharp norm deficit of the finite skew Hilbert matrix
-Software and manuscript, version 1.0.0
+Lean formalization, derived from version 1.0.0
 
 Copyright 2026 Chen Yanxi for the new material.
-The Lean development, computation programs, verification and build scripts,
-and workflow are licensed under the Apache License, Version 2.0 (LICENSE).
-Pre-existing notices and contributor credits are retained. The manuscript,
-its TeX sources and its PDF are excluded from the software license.
-Copyright 2026 Chen Yanxi. All rights reserved for the manuscript.
+All files in this snapshot are distributed under the Apache License, Version 2.0.
+The companion paper is linked separately and is not part of this snapshot.
 
 This software includes modified material from Left to Solve.
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.

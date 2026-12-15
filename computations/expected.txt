@@ -1,4 +1,0 @@
-verified 8 norm floor at 10 digits 2.3542933667 scaled gap floor at 6 digits 3.028887
-verified 32 norm floor at 10 digits 2.8958381750 scaled gap floor at 6 digits 2.269112
-verified 64 norm floor at 10 digits 3.0080543908 scaled gap floor at 6 digits 2.054986
-verified 128 norm floor at 10 digits 3.0697950660 scaled gap floor at 6 digits 1.894071

@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
   name: The sharp norm deficit of the finite skew Hilbert matrix
@@ -6,23 +5,24 @@ project:
     its norm deficit divided by log R is 2/pi. The same limit holds for the deficit of the largest
     imaginary part of an eigenvalue.
   authors:
-    - yxchen-leo
+    - Chen Yanxi
   license: Apache-2.0
   responsible_maintainers:
-    - yxchen-leo
+    - Chen Yanxi
 sources:
   - title: The sharp norm deficit of the finite skew Hilbert matrix
     authors:
       - Chen Yanxi
-    type: article
-    id: output/pdf/SkewHilbertNorm.pdf
+    type: paper
+    id: https://github.com/yxchen-leo/skew-hilbert-norm/blob/75f7c259660472b83b2548cdfb6851d3dfd5beac/output/pdf/SkewHilbertNorm.pdf
     relationship: formalizes
-    note: Manuscript version 1.0.0. The article is separate from the software license. See the statement
-      map below.
+    note: Companion paper, version 1.0.0, developed alongside the proof. The alignment below identifies
+      the statements and the limits of the formalization.
+    location: Theorem 1.1
   - title: OEIS A076823, comment on the Montgomery conjecture
     id: https://oeis.org/A076823
-    type: web-post
-    relationship: formalizes
+    type: web discussion
+    relationship: adapts
     note: The conjecture in the comment concerns a skew matrix. It is distinct from the sequence
       definition.
   - title: On generalized weighted Hilbert matrices
@@ -30,7 +30,7 @@ sources:
       - E. Preissmann
       - O. Lévêque
     id: https://doi.org/10.2140/pjm.2013.265.199
-    type: article
+    type: paper
     location: Section 2.1
     relationship: background
 related_formalizations:
@@ -46,7 +46,7 @@ related_formalizations:
   - id: https://github.com/yxchen-leo/open-math-agents/tree/45cd8c20a88e1f34f8cac77503832a913a758e36/research/oeis-a076823/
     relationship: builds-on
     note: Standalone predecessor. The present edition reorganizes its code into modules, upgrades
-      Lean and adds the paper-specific interface. See docs/contributions.md.
+      Lean and adds the paper-specific interface. See the README for attribution.
 classification:
   arxiv:
     - math.SP
@@ -64,7 +64,8 @@ automation:
       tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
         separate credit.
   notes: OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature
-    searches and manuscript drafting. Earlier contributions are documented in the sources and docs/contributions.md.
+    searches and manuscript drafting. Earlier contributions are documented in the sources and the
+    README.
 status:
   scope: Theorem 1.1 including the sharp coefficient, the equivalent asymptotic and the top imaginary
     eigenvalue formulation. The three intentional proof obligations in Challenge.lean are separate
@@ -188,8 +189,6 @@ alignment:
       status: proved
     - source: Section 4, finite table
       status: not-formalized
-      note: Independent integer and rational checks in computations/finite.py.
+      note: Independent integer and rational checks in https://github.com/yxchen-leo/skew-hilbert-norm/blob/75f7c259660472b83b2548cdfb6851d3dfd5beac/computations/finite.py
 acknowledgements: deandradep-byte (formal statement), dzako (proposed coefficient, reduction and
   first steps), nixhound (order estimate).
-repository:
-  role: substantive-development

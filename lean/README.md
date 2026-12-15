@@ -1,33 +1,49 @@
-# Lean development
+# The sharp norm deficit of the finite skew Hilbert matrix
 
-Lean 4.35.0 is fixed by [lean-toolchain](lean-toolchain). [lakefile.toml](lakefile.toml) pins Mathlib to [56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). [lake-manifest.json](lake-manifest.json) records the dependency revisions.
+[Companion paper, v1.0.0](https://github.com/yxchen-leo/skew-hilbert-norm/blob/75f7c259660472b83b2548cdfb6851d3dfd5beac/output/pdf/SkewHilbertNorm.pdf) · [Statement map](../formalization.yaml) · [Challenge](Challenge.lean) · [Solution](Solution.lean)
 
-## Entry points
+Let $T_R$ have zero diagonal and entry $1/(j-k)$ in row $j$, column $k$ when $j\ne k$. Theorem 1.1 determines the leading term of the Euclidean operator norm deficit.
 
-- [Challenge.lean](Challenge.lean) imports Mathlib only and states three questions. Each deliberate `sorry` marks one proof obligation.
-- [Solution.lean](Solution.lean) imports [SkewHilbert.lean](SkewHilbert.lean) and proves the same three statements using the development. It never imports the challenge.
-- [comparator.json](comparator.json) names the three statements. It leaves no definition open for replacement. [audit.json](audit.json) adds 16 theorems and lists all 11 modules in build order.
+$$
+\lim_{R\to\infty}\frac{R(\pi-\lVert T_R\rVert)}{\log R}=\frac{2}{\pi}.
+$$
 
-The question and answer intentionally have matching names in separate environments. Import `SkewHilbert` to use the library or `Solution` to use the paper-facing declarations. Importing both question and answer in one environment would duplicate the declarations.
+The logarithm is natural. The largest imaginary part of an eigenvalue equals $\lVert T_R\rVert$ for every positive size. This gives the same limit in the spectral formulation of the conjecture recorded in the [comment on OEIS A076823](https://oeis.org/A076823). The proof concerns that comment. The sequence definition is a separate question.
 
-## Check locally
+## Scope
 
-Run `lake exe cache get` and `lake build` here. The question module produces three expected placeholder warnings. From the repository root run `python scripts/check_lean.py` to reconstruct the modules in fresh storage, compare the theorem statements and replay the exported dependencies. See the [reproduction guide](../docs/reproducibility.md) for the trust assumptions and the optional Linux command.
+The [two-sided estimate](SkewHilbert/LeadingConstant.lean) and [spectral interpretation](SkewHilbert/SpectralEdge.lean) are formalized. The four rows of the table in Section 4 are checked independently by [integer and rational arithmetic](https://github.com/yxchen-leo/skew-hilbert-norm/blob/75f7c259660472b83b2548cdfb6851d3dfd5beac/computations/finite.py). The paper makes no claim about a second asymptotic term.
 
-## Module order
+The [Comparator configuration](comparator.json) selects the following results.
 
-| Module | Direct imports |
-| --- | --- |
-| [SkewHilbert.Definitions](SkewHilbert/Definitions.lean) | `Mathlib` |
-| [SkewHilbert.Reduction](SkewHilbert/Reduction.lean) | `SkewHilbert.Definitions` |
-| [SkewHilbert.Moments](SkewHilbert/Moments.lean) | `SkewHilbert.Reduction` |
-| [SkewHilbert.LowerBound](SkewHilbert/LowerBound.lean) | `SkewHilbert.Moments` |
-| [SkewHilbert.LogPhase](SkewHilbert/LogPhase.lean) | `SkewHilbert.Moments` |
-| [SkewHilbert.Sampling](SkewHilbert/Sampling.lean) | `SkewHilbert.LowerBound`, `SkewHilbert.LogPhase` |
-| [SkewHilbert.LeadingConstant](SkewHilbert/LeadingConstant.lean) | `SkewHilbert.Sampling` |
-| [SkewHilbert.SpectralEdge](SkewHilbert/SpectralEdge.lean) | `SkewHilbert.LeadingConstant` |
-| [SkewHilbert](SkewHilbert.lean) | `SkewHilbert.SpectralEdge` |
-| [Solution](Solution.lean) | `SkewHilbert` |
-| [Challenge](Challenge.lean) | `Mathlib` |
+- `SkewHilbertClaim.norm_limit`
+- `SkewHilbertClaim.spectral_edge`
+- `SkewHilbertClaim.eigenvalue_limit`
 
-[Theorem map](../docs/theorem-map.md) · [Attribution](../docs/contributions.md) · [License scope](../NOTICE)
+The challenge states three proof obligations. Its placeholders are intentional. The solution imports the proof modules separately. The [statement map](../formalization.yaml) records the correspondence with the paper, assumptions and items outside the formal proof.
+
+## Verification
+
+Use Lean 4.35.0 with the checked-in Lake manifest. Run the following from the directory containing `lakefile.toml`.
+
+```sh
+lake exe cache get
+lake build Solution
+lake build Challenge
+```
+
+## Sources and contributions
+
+The problem statement was formalized by [deandradep-byte](https://github.com/lefttosolve2/open-math-agents/pull/124023). [dzako](https://github.com/lefttosolve2/open-math-agents/pull/275806) proposed the coefficient `2/π`, gave the reduction to two estimates and supplied the Rayleigh and Fourier arguments. Those arguments are adapted in [Reduction.lean](SkewHilbert/Reduction.lean). The paper also credits nixhound for the earlier order estimate in research note 1216266.
+
+The work here supplies the estimates at the two sides of the symbol jump, including the uniform lower bound and a sampled trial vector for the matching upper bound. It derives the explicit asymptotic, records the eigenvalue version and checks four finite sections. The original existential target is retained as `OMA.solution`.
+
+The earlier `A076823.lean` has been divided into definitions, reduction, moments, lower bound, logarithmic phase and sampling. The explicit constant and spectral results live in `LeadingConstant.lean` and `SpectralEdge.lean`. The new question and answer modules expose the coefficient and the eigenvalue interpretation directly.
+
+See also the [earlier standalone formalization](https://github.com/yxchen-leo/open-math-agents/tree/45cd8c20a88e1f34f8cac77503832a913a758e36/research/oeis-a076823) and the [detailed attribution](https://github.com/yxchen-leo/skew-hilbert-norm/blob/75f7c259660472b83b2548cdfb6851d3dfd5beac/docs/contributions.md).
+
+OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature searches and manuscript drafting. Earlier contributions are documented in the sources and the README.
+
+## License
+
+The files in this snapshot are distributed under [Apache-2.0](../LICENSE). See the [notice](../NOTICE) and the [upstream notice](UPSTREAM-NOTICE.txt). The separately linked paper is outside this distribution.
