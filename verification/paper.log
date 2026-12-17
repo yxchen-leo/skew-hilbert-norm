@@ -1,6 +1,39 @@
-PASS tectonic SkewHilbertNorm.pdf (121685 bytes)
+PASS tectonic SkewHilbertNorm.pdf (99533 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic SkewHilbertNorm.pdf (121685 bytes)
+PASS tectonic SkewHilbertNorm.pdf (99533 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP SkewHilbertNorm-arXiv.zip 34 files SHA256 653c76f9f6b424c2080d66670d8d271b9766a1fe60a399b3f70f7b4cd5d12613
+ZIP SkewHilbertNorm-arXiv.zip 34 files SHA256 717f4ebcaaeab1946340c5537ff27f391e766b0a0262e0f8e8d2facea57cbe42
+
+Layout check on 18 December 2026
+PASS pdfLaTeX (TeX Live 2025) compiled the extracted ZIP in three passes.
+PASS Local arXiv TeX preflight identified a single main.tex and all 27 ancillary files.
+The local parser used Windows path normalization and two TeX Live search trees.
+PASS All 29 numbered labels and 6 bibliography keys match the previous edition.
+PASS Both PDF builds have embedded fonts, extractable text and the same 9 distinct external links.
+PASS The margin check rejected the earlier PDF on page 2.
+Published PDF SHA-256 aa4b581590aa7733b5a722eb571dfdec3b8db292c7a17c105f35d7edc4e45e49
+
+Published PDF
+US Letter, 8 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.04  30.69  49.57  26.46
+02  31.04  30.87  28.58  45.33
+03  31.22  30.87  28.58  32.81
+04  31.22  30.52  28.58  33.34
+05  31.04  30.69  28.58  37.92
+06  31.22  30.69  28.58  44.10
+07  31.04  30.69  28.58  44.80
+08  31.57  31.40  28.58  189.44
+All page margins passed, including the running heads and page numbers.
+
+Fresh pdfLaTeX build from the archive
+US Letter, 8 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.04  30.87  49.57  26.46
+02  31.04  31.04  28.58  45.68
+03  31.04  31.04  28.58  32.81
+04  31.22  30.69  28.58  33.51
+05  31.04  30.87  28.58  38.10
+06  31.22  30.87  28.58  44.27
+07  31.04  30.69  28.58  44.98
+08  31.57  31.22  28.58  189.44
+All page margins passed, including the running heads and page numbers.

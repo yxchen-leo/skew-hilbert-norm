@@ -1,6 +1,6 @@
 # The sharp norm deficit of the finite skew Hilbert matrix
 
-**Chen Yanxi** · Manuscript dated 15 December 2026 · 7 pages
+**Chen Yanxi** · Manuscript dated 15 December 2026 · Typeset 18 December 2026 · 8 pages
 
 [Read the paper](output/pdf/SkewHilbertNorm.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
 

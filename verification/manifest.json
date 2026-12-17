@@ -25,18 +25,27 @@
   },
   "archive": {
     "name": "SkewHilbertNorm-arXiv.zip",
-    "sha256": "653c76f9f6b424c2080d66670d8d271b9766a1fe60a399b3f70f7b4cd5d12613",
+    "sha256": "717f4ebcaaeab1946340c5537ff27f391e766b0a0262e0f8e8d2facea57cbe42",
     "entries": 34
+  },
+  "layout": {
+    "date": "2026-12-18",
+    "page_size": "US Letter",
+    "pages": 8,
+    "measurement_dpi": 144,
+    "minimum_required_mm": 25.4,
+    "includes_headers_and_footers": true,
+    "log": "verification/paper.log"
   },
   "sha256": {
     ".gitattributes": "a866d1ff36f2955bbdf110340414fc8eaf16e110241b48df1b038e5f1df0a15a",
     ".github/workflows/verification.yml": "f03388fab4e1e5d8b928226261e4151764f82894aa3e847a930af69550d1e517",
     ".gitignore": "3e2c93fcedafebe856cadfa554c7e0174a3b1ff621ec76848f3efa36b075bd07",
     "CITATION.cff": "d5c12c461fdd0458034858a79e57ab3d78a28f2cdb9d43801ed44d730d99aa4e",
-    "HISTORY.md": "5099553dd468d5589803d84196f88b483e92b9c3bac37f83f85e50bab70e2227",
+    "HISTORY.md": "463ec0f71c48f6d945b1b254fb21492d93d1a5601b436604e87250647f3accdd",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "NOTICE": "c2cea49244a3baee810ad2022e5a0cae972c3323a59aefd2469191285585df01",
-    "README.md": "6e4e95791283556003b5128610e2a403296eb30b0d6a21a0530e219f18b851b5",
+    "README.md": "d4afb350516f0aff9b7fe93056a10d3b45e2f53f5f26a8d8f25bd4054c0eadec",
     "citation.bib": "c09be81210753156554d378a4596f745afc4ee311e26325827dccae22af9b684",
     "computations/README.md": "99c8f29fda321af2c0413428319d98c3b7af9368dd2e600d144366b7cded0fb4",
     "computations/expected.txt": "14e24645c2af689e1ff406045c9c510d25b75506d2fd752ac0598fd8edfd72ea",
@@ -64,9 +73,9 @@
     "lean/lake-manifest.json": "77d3c552a094bfc1b2a213ddd05d8012634d413285db6e74942d797555d0f0d5",
     "lean/lakefile.toml": "057dd7b708de2a832416eb9c09fe8c94af91cac563e64b0ef0886778b823a387",
     "lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "output/pdf/SkewHilbertNorm.pdf": "4252374cbcc133d54919cc799e02c75a965dffcced0c30cb66d2d8317053683e",
-    "paper/README.md": "d7ec7ac38fbebd616ff89b3aa53d283e1236f4f3c97d9b7eb20d2db1937ade76",
-    "paper/macros.tex": "1cb8b60a2fa99271bdbf60937709c1b49567dbceab14670c0f59f719ef908b82",
+    "output/pdf/SkewHilbertNorm.pdf": "aa4b581590aa7733b5a722eb571dfdec3b8db292c7a17c105f35d7edc4e45e49",
+    "paper/README.md": "47efd623ebcb8e38ae7368420661b8724b779025362ddd681470dd2fcaf5ae17",
+    "paper/macros.tex": "4843677a278e20d20775169dcf4dd2307e4053e04a7d3bb2b1434ed10d133ea7",
     "paper/main.tex": "f595ac5c1b8fa48a25dd497413afa7301542379660df77683440693fd00a6085",
     "paper/references.tex": "60a1f5850a2808da32139807cc1ee6659bc78cb010eb768d96e76df391c8cbbf",
     "paper/sections/01-norm-and-moment.tex": "2771e4dfb37749b15f1417e9fa178b5db9c15811c6665ef0e7ac400a07afcba0",
@@ -79,12 +88,13 @@
     "scripts/check_comparator.py": "ac3b44da8e69254fcf657b4be8dd0323b5a4b052db329c95ff37d97fc28d9403",
     "scripts/check_computations.py": "815f401cb2750bf48efb4de3c11b93e74d0044c2e3a58e0f74ef2cff7151908e",
     "scripts/check_lean.py": "8b256c4a9a6fcab3b5096360fbba0967bd1e41fd88416cfc2c6b47f675479366",
+    "scripts/check_pdf.py": "4f42852c7be6dbd52b787bd96567ccbcd55d8a3fa81c5e336d3b22d7dc16a45d",
     "scripts/package_arxiv.py": "68746e09afe42d6820646b406bb4e4fd2d82b64902fb4decb6a946cf6d6c81e0",
     "scripts/verify_all.py": "18db3fd9e7b45eb0fb0b189349c1801fd3ff69304f47e069c07a48c9b4cb9f55",
     "scripts/verify_release.py": "70956fc576e7efc309f33d9992f7f107fa61d184d97b01fd914110524d6b0195",
-    "verification/README.md": "9d3b84b4df1776550c664e13dd0e5dcd60c91015154d0463bf8c0143b3556790",
+    "verification/README.md": "2cbed753144a492e72a3d797c46015a433c031cc86f31ee623d572708ecd2b3f",
     "verification/computations.log": "f4c8eacd97093b204a8b5e4036bc0f7d92123f7faddb594fc2666e46f17bd295",
     "verification/lean.log": "25b0e2211ddac74ae807f9f4f98b052e4a9eaf76808bf086108c1099b27eb8bb",
-    "verification/paper.log": "b9c74ec5c732bfb1002ea7f97bd0f5cf220f301182a40c448c14fdd560892e28"
+    "verification/paper.log": "188e5d71c5007c951f90570a7f78326d941a8fc11e6a08b15b913bb0e78c20e2"
   }
 }
