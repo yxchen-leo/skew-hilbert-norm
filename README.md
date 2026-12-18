@@ -2,15 +2,15 @@
 
 **Chen Yanxi** · Manuscript dated 15 December 2026 · Typeset 18 December 2026 · 8 pages
 
-[Read the paper](output/pdf/SkewHilbertNorm.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
+[Read the paper](output/pdf/SkewHilbertNorm.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/skew-hilbert-norm/releases)
 
-Let $T_R$ have zero diagonal and entry $1/(j-k)$ in row $j$, column $k$ when $j\ne k$. Theorem 1.1 determines the leading term of the Euclidean operator norm deficit.
+For each positive integer $R$, let $T_R$ be the real $R\times R$ matrix with zero diagonal and entry $1/(j-k)$ in row $j$, column $k$ when $j\ne k$. Theorem 1.1 determines the leading term of the Euclidean operator norm deficit.
 
 $$
 \lim_{R\to\infty}\frac{R(\pi-\lVert T_R\rVert)}{\log R}=\frac{2}{\pi}.
 $$
 
-The logarithm is natural. The largest imaginary part of an eigenvalue equals $\lVert T_R\rVert$ for every positive size. This gives the same limit in the spectral formulation of the conjecture recorded in the [comment on OEIS A076823](https://oeis.org/A076823). The proof concerns that comment. The sequence definition is a separate question.
+Here $\log$ is the natural logarithm and $\lVert T_R\rVert$ is the largest singular value. The largest imaginary part of an eigenvalue equals $\lVert T_R\rVert$ for every positive size. This gives the same limit in the spectral formulation of the conjecture recorded in the [comment on OEIS A076823](https://oeis.org/A076823). The proof concerns that comment. The sequence definition is a separate question.
 
 ## Reading the proof
 
