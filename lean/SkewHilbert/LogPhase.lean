@@ -17,16 +17,6 @@ variable {R : ℕ}
 /-! Trial functions. The change of variable below is a complex shift of the
 logarithm of the odds. Its validity is proved by integrating a derivative
 identity on a compact rectangle. -/
-theorem swapBox {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c d : ℝ}
-    (ha : a ≤ b) (hc : c ≤ d) (f : ℝ → ℝ → E)
-    (hf : ContinuousOn (Function.uncurry f) (Set.Icc a b ×ˢ Set.Icc c d)) :
-    (∫ x in a..b, ∫ y in c..d, f x y) = (∫ y in c..d, ∫ x in a..b, f x y) := by
-  simp_rw [intervalIntegral.integral_of_le ha,intervalIntegral.integral_of_le hc]
-  apply integral_integral_swap
-  rw [Measure.prod_restrict]
-  exact (hf.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)).mono_set
-    (Set.prod_mono Set.Ioc_subset_Icc_self Set.Ioc_subset_Icc_self)
-
 abbrev bump (x : ℝ) := x * (1-x)
 def osc (A x : ℝ) := exp (↑(A * (Real.log x - Real.log (1-x))) * I)
 def wave (m : ℕ) (A x : ℝ) := (bump x:ℂ)^m * osc A x

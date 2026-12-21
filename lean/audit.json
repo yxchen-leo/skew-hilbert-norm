@@ -1,0 +1,237 @@
+{
+  "modules": [
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SkewHilbert.Definitions",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SkewHilbert.Reduction",
+      "imports": [
+        "SkewHilbert.Definitions"
+      ]
+    },
+    {
+      "module": "SkewHilbert.Moments",
+      "imports": [
+        "SkewHilbert.Reduction"
+      ]
+    },
+    {
+      "module": "SkewHilbert.Grid",
+      "imports": [
+        "SkewHilbert.Moments"
+      ]
+    },
+    {
+      "module": "SkewHilbert.LogPhase",
+      "imports": [
+        "SkewHilbert.Moments"
+      ]
+    },
+    {
+      "module": "SkewHilbert.LowerBound",
+      "imports": [
+        "SkewHilbert.Moments"
+      ]
+    },
+    {
+      "module": "SkewHilbert.Sampling",
+      "imports": [
+        "SkewHilbert.Grid",
+        "SkewHilbert.LowerBound",
+        "SkewHilbert.LogPhase"
+      ]
+    },
+    {
+      "module": "SkewHilbert.LeadingConstant",
+      "imports": [
+        "SkewHilbert.Sampling"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SpectralEdge",
+      "imports": [
+        "SkewHilbert.LeadingConstant"
+      ]
+    },
+    {
+      "module": "SkewHilbert.Endpoint",
+      "imports": [
+        "SkewHilbert.SpectralEdge"
+      ]
+    },
+    {
+      "module": "SkewHilbert",
+      "imports": [
+        "SkewHilbert.Endpoint"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "SkewHilbert"
+      ]
+    },
+    {
+      "module": "Audit",
+      "imports": [
+        "Solution"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "HilbertEdge.eigenvector",
+    "HilbertEdge.moment_min",
+    "HilbertEdge.strict_endpoint",
+    "HilbertEdge.size_one",
+    "HilbertEdge.highest",
+    "HilbertEdge.furthest",
+    "HilbertEdge.norm_edge",
+    "HilbertEdge.edge_eq",
+    "HilbertEdge.edge_iff",
+    "HilbertEdge.sharp_edge",
+    "HilbertEdge.coefficient",
+    "HilbertEdge.catalogue_iff",
+    "HilbertEdge.sharp_iff",
+    "HilbertEdge.partition",
+    "HilbertEdge.sum_cell",
+    "HilbertEdge.cgrid",
+    "HilbertEdge.grid_energy",
+    "HilbertEdge.energy_nn",
+    "HilbertEdge.increment",
+    "HilbertEdge.all_increments",
+    "HilbertEdge.grid_accuracy",
+    "HilbertEdge.energy_pos_of_samples",
+    "HilbertEdge.chord_eq",
+    "HilbertEdge.chord_lower",
+    "HilbertEdge.chord_side",
+    "HilbertEdge.Psub",
+    "HilbertEdge.Pdiff",
+    "HilbertEdge.loss_est",
+    "HilbertEdge.factor_sharp",
+    "HilbertEdge.factor_lower",
+    "HilbertEdge.cerr",
+    "HilbertEdge.residue_bound",
+    "HilbertEdge.sampling",
+    "HilbertEdge.bound_err",
+    "HilbertEdge.tail_cts",
+    "HilbertEdge.tail_int",
+    "HilbertEdge.sampled_neg",
+    "HilbertEdge.sampling_lemma",
+    "HilbertEdge.ratio_one",
+    "HilbertEdge.exact_equivalence",
+    "HilbertEdge.leading_constant",
+    "HilbertEdge.bump_nn",
+    "HilbertEdge.bump_le",
+    "HilbertEdge.cbump",
+    "HilbertEdge.wave_norm",
+    "HilbertEdge.wave0",
+    "HilbertEdge.wave1",
+    "HilbertEdge.cwave",
+    "HilbertEdge.bumpDer",
+    "HilbertEdge.waveDer",
+    "HilbertEdge.cturn",
+    "HilbertEdge.turn_norm",
+    "HilbertEdge.turn0",
+    "HilbertEdge.turn_im",
+    "HilbertEdge.Dne",
+    "HilbertEdge.arc_id",
+    "HilbertEdge.dturn",
+    "HilbertEdge.dax",
+    "HilbertEdge.day",
+    "HilbertEdge.djx",
+    "HilbertEdge.djy",
+    "HilbertEdge.derivY",
+    "HilbertEdge.derivX",
+    "HilbertEdge.cint",
+    "HilbertEdge.crate",
+    "HilbertEdge.sliceX",
+    "HilbertEdge.sliceY",
+    "HilbertEdge.intIcc",
+    "HilbertEdge.shift_eq",
+    "HilbertEdge.arc_height",
+    "HilbertEdge.arc_decay",
+    "HilbertEdge.negFourier",
+    "HilbertEdge.whole_diff",
+    "HilbertEdge.ell1",
+    "HilbertEdge.mult_le",
+    "HilbertEdge.mult_close",
+    "HilbertEdge.whole_growth",
+    "HilbertEdge.whole_eq",
+    "HilbertEdge.whole_close",
+    "HilbertEdge.whole_mean",
+    "HilbertEdge.tail_mass",
+    "HilbertEdge.sharp_left",
+    "HilbertEdge.whole_left",
+    "HilbertEdge.sinRe",
+    "HilbertEdge.slitIm",
+    "HilbertEdge.slitEnd",
+    "HilbertEdge.slitBound",
+    "HilbertEdge.barrierRe",
+    "HilbertEdge.peak",
+    "HilbertEdge.peak_params",
+    "HilbertEdge.Ltop",
+    "HilbertEdge.Lsmall",
+    "HilbertEdge.Ldiv",
+    "HilbertEdge.peak_scale",
+    "HilbertEdge.peak_uniform",
+    "HilbertEdge.loss_floor",
+    "HilbertEdge.eventually_scaled",
+    "HilbertEdge.rectangle",
+    "HilbertEdge.evacuation",
+    "HilbertEdge.step3",
+    "HilbertEdge.cP",
+    "HilbertEdge.cdens",
+    "HilbertEdge.dens_nn",
+    "HilbertEdge.dens_int",
+    "HilbertEdge.loss_int",
+    "HilbertEdge.parseval",
+    "HilbertEdge.gain_eq",
+    "HilbertEdge.periodic",
+    "HilbertEdge.dens_shift",
+    "HilbertEdge.flipped_integral",
+    "HilbertEdge.flip_vec",
+    "HilbertEdge.unit_gain",
+    "HilbertEdge.gain_bound",
+    "HilbertEdge.cauchyInt",
+    "HilbertEdge.swapBox",
+    "HilbertEdge.finish",
+    "HilbertEdge.step1",
+    "HilbertEdge.matrix_entry",
+    "HilbertEdge.quadratic_integral",
+    "HilbertEdge.step2",
+    "HilbertEdge.mass_step",
+    "HilbertEdge.mass_pos",
+    "HilbertEdge.mass_ratio",
+    "HilbertEdge.mass_limit",
+    "HilbertEdge.mass_slope",
+    "HilbertEdge.phase_bound",
+    "HilbertEdge.phase_cont",
+    "HilbertEdge.phase_c1",
+    "HilbertEdge.phase_mass",
+    "HilbertEdge.phase_energy",
+    "HilbertEdge.phase_norm",
+    "HilbertEdge.cell_energy",
+    "HilbertEdge.diff_bound",
+    "HilbertEdge.grid_mass",
+    "HilbertEdge.grid_lower",
+    "HilbertEdge.trial_params",
+    "HilbertEdge.vanish",
+    "HilbertEdge.Ldiv2",
+    "HilbertEdge.trial_limits",
+    "HilbertEdge.assemble",
+    "HilbertEdge.step4",
+    "OMA.solution",
+    "HilbertEdge.imaginary",
+    "HilbertEdge.top_eigenvalue",
+    "HilbertEdge.eigenvalue_limit"
+  ]
+}

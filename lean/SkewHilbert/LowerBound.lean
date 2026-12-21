@@ -38,17 +38,16 @@ theorem mult_le {h : ℝ} (hh : 0 < h) (j : ℕ) : ‖mult h j‖ ≤ 1 := by
     simp [Complex.norm_exp,mul_re,mul_im]
   simpa [abs_of_pos hh] using norm_integral_le_of_norm_le_const e
 
-theorem mult_close {h : ℝ} (hh : 0 < h) (hR : R*h ≤ 1) (j : Fin R) :
-    ‖1 - mult h j‖ ≤ 2 * R * h := by
+theorem mult_close {h : ℝ} (hh : 0 < h) (j : Fin R) :
+    ‖1 - mult h j‖ ≤ R * h := by
   have e (s : ℝ) (hs : s ∈ Set.uIoc 0 h) :
-      ‖1 - exp (j.val * I * s)‖ ≤ 2 * R * h := by
+      ‖1 - exp (j.val * I * s)‖ ≤ R * h := by
     rw [Set.uIoc_of_le hh.le] at hs
-    have b : ‖(j.val:ℂ) * I * s‖ ≤ R*h := by
-      simp only [norm_mul,norm_natCast,norm_I,mul_one,Complex.norm_real,Real.norm_eq_abs,
-        abs_of_pos hs.1]
-      exact mul_le_mul (by exact_mod_cast j.isLt.le) hs.2 hs.1.le (by positivity)
-    rw [norm_sub_rev]
-    exact (norm_exp_sub_one_le (b.trans hR)).trans (by linarith)
+    rw [norm_sub_rev, mul_comm _ I, mul_assoc, ← ofReal_natCast, ← ofReal_mul,
+      norm_exp_I_mul_ofReal_sub_one, Real.norm_eq_abs, abs_mul, abs_of_pos (two_pos : (0 : ℝ) < 2)]
+    apply le_trans (mul_le_mul_of_nonneg_left Real.abs_sin_le_abs two_pos.le)
+    rw [abs_of_nonneg (by have := hs.1; positivity), mul_div_cancel₀ _ two_ne_zero]
+    exact mul_le_mul (by exact_mod_cast j.isLt.le) hs.2 hs.1.le (by positivity)
   have b := norm_integral_le_of_norm_le_const e
   rw [intervalIntegral.integral_sub (continuous_const.intervalIntegrable _ _)
     (Continuous.intervalIntegrable (by fun_prop) _ _),intervalIntegral.integral_const,
@@ -87,21 +86,21 @@ theorem whole_eq (x : Vec R) (h t : ℝ) :
   unfold u
   ring
 
-theorem whole_close {x : Vec R} (hx : ‖x‖ = 1) {h : ℝ} (hh : 0 < h) (hR : R*h ≤ 1)
-    (t : ℝ) : ‖P x t‖ ≤ ‖whole x h t‖ + √(R:ℝ) * (2*R*h) := by
+theorem whole_close {x : Vec R} (hx : ‖x‖ = 1) {h : ℝ} (hh : 0 < h)
+    (t : ℝ) : ‖P x t‖ ≤ ‖whole x h t‖ + √(R:ℝ) * (R*h) := by
   rw [whole_eq,add_comm]
   apply sub_le_iff_le_add.mp
   refine (norm_sub_norm_le _ _).trans ?_
   unfold P
   rw [← Finset.sum_sub_distrib]
   refine (norm_sum_le _ _).trans ?_
-  apply le_trans _ (mul_le_mul_of_nonneg_right (ell1 hx) (by positivity : 0 ≤ 2*(R:ℝ)*h))
+  apply le_trans _ (mul_le_mul_of_nonneg_right (ell1 hx) (by positivity : 0 ≤ (R:ℝ)*h))
   rw [Finset.sum_mul]
   apply Finset.sum_le_sum
   intro j _
   rw [← mul_one_sub,norm_mul,norm_mul,norm_exp,
     show (-(j.val:ℂ)*I*t).re = 0 by simp [mul_re,mul_im],Real.exp_zero,mul_one]
-  exact mul_le_mul_of_nonneg_left (mult_close hh hR j) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_left (mult_close hh j) (norm_nonneg _)
 
 theorem whole_mean (x : Vec R) {h : ℝ} (hh : 0 < h) (t : ℝ) :
     ‖whole x h t‖ = ‖∫ s in 0..h, P x (t-s)‖ / h := by
@@ -122,41 +121,47 @@ theorem whole_mean (x : Vec R) {h : ℝ} (hh : 0 < h) (t : ℝ) :
     ring
   rw [he,norm_div,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hh]
 
-theorem whole_left {x : Vec R} {h t T : ℝ} (hh : 0 < h) (ha : -π ≤ t-h) (hb : t ≤ 0)
+theorem tail_mass {x : Vec R} {T : ℝ} (hl : loss x ≤ T * (2 * π)) :
+    (∫ u in π..2*π, density x u) ≤ 2*T := by
+  apply le_of_mul_le_mul_left _ Real.pi_pos
+  rw [← intervalIntegral.integral_const_mul,show π*(2*T)=T*(2*π) by ring]
+  refine (intervalIntegral.integral_mono_on (by linarith [Real.pi_pos])
+    ((dens_int x _ _).const_mul _) (loss_int x _ _)
+    (fun u hu => mul_le_mul_of_nonneg_right hu.1 (dens_nn x u))).trans ?_
+  apply le_trans _ hl
+  rw [loss,← intervalIntegral.integral_add_adjacent_intervals (loss_int x 0 π)
+    (loss_int x π (2*π))]
+  exact le_add_of_nonneg_left (intervalIntegral.integral_nonneg Real.pi_pos.le
+    (fun u hu => mul_nonneg hu.1 (dens_nn x u)))
+
+theorem sharp_left {x : Vec R} {h t T : ℝ} (hh : 0 < h) (ha : -π ≤ t-h) (hb : t ≤ 0)
     (hl : loss x ≤ T * (2*π)) :
-    ‖whole x h t‖ ≤ 1 + 2*T/h := by
-  have htail : (∫ u in π..2*π, density x u) ≤ 2*T := by
-    apply le_of_mul_le_mul_left _ Real.pi_pos
-    rw [← intervalIntegral.integral_const_mul,show π*(2*T)=T*(2*π) by ring]
-    refine (intervalIntegral.integral_mono_on (by linarith [Real.pi_pos])
-      ((dens_int x _ _).const_mul _) (loss_int x _ _)
-      (fun u hu => mul_le_mul_of_nonneg_right hu.1 (dens_nn x u))).trans ?_
-    apply le_trans _ hl
-    rw [loss,← intervalIntegral.integral_add_adjacent_intervals (loss_int x 0 π)
-      (loss_int x π (2*π))]
-    exact le_add_of_nonneg_left (intervalIntegral.integral_nonneg Real.pi_pos.le
-      (fun u hu => mul_nonneg hu.1 (dens_nn x u)))
+    ‖whole x h t‖ ≤ √(2*T/h) := by
   have hmass : (∫ s in 0..h, density x (t-s)) ≤ 2*T := by
     rw [intervalIntegral.integral_comp_sub_left,sub_zero]
     have hsh := intervalIntegral.integral_comp_add_right (a:=t-h) (b:=t) (density x) (2*π)
     simp_rw [dens_shift] at hsh
     rw [hsh]
-    apply le_trans _ htail
+    apply le_trans _ (tail_mass hl)
     exact intervalIntegral.integral_mono_interval (by linarith) (by linarith)
       (by linarith) (Filter.Eventually.of_forall (dens_nn x)) (dens_int x _ _)
-  have hi : IntervalIntegrable (fun s => density x (t-s)) volume 0 h :=
-    Continuous.intervalIntegrable (by fun_prop) _ _
-  rw [whole_mean x hh,div_le_iff₀ hh,add_mul,div_mul_cancel₀ _ hh.ne',one_mul]
-  refine (intervalIntegral.norm_integral_le_integral_norm hh.le).trans ?_
-  apply le_trans (b := (∫ s in 0..h, 1 + density x (t-s)))
-  · apply intervalIntegral.integral_mono_on hh.le
-      (Continuous.intervalIntegrable (by fun_prop) _ _) ((continuous_const.intervalIntegrable _ _).add hi)
-    intro s _
-    unfold density
-    nlinarith [sq_nonneg (‖P x (t-s)‖ - 1)]
-  · rw [intervalIntegral.integral_add (continuous_const.intervalIntegrable _ _) hi,
-      intervalIntegral.integral_const,sub_zero,smul_eq_mul,mul_one]
-    linarith
+  rw [whole_mean x hh]
+  apply Real.le_sqrt_of_sq_le
+  rw [div_pow, div_le_div_iff₀ (by positivity) hh]
+  have hc := cauchyInt (f := fun s => P x (t - s)) ((cP x).comp (continuous_const.sub continuous_id)) hh.le
+  rw [sub_zero] at hc
+  exact (mul_le_mul_of_nonneg_right
+    (hc.trans (mul_le_mul_of_nonneg_left hmass hh.le)) hh.le).trans_eq (by ring)
+
+
+theorem whole_left {x : Vec R} {h t T : ℝ} (hh : 0 < h) (ha : -π ≤ t-h) (hb : t ≤ 0)
+    (hl : loss x ≤ T * (2*π)) :
+    ‖whole x h t‖ ≤ 1 + 2*T/h := by
+  have ht := (intervalIntegral.integral_nonneg
+    (by linarith [Real.pi_pos] : π ≤ 2*π) (fun u _ => dens_nn x u)).trans (tail_mass hl)
+  have hq := div_nonneg ht hh.le
+  apply (sharp_left hh ha hb hl).trans
+  exact Real.sqrt_le_iff.mpr ⟨by positivity, by nlinarith only [hq, sq_nonneg (2*T/h)]⟩
 
 /-! Maximum modulus in a rectangle of the inverse cosine plane. -/
 private theorem boxmax {f : ℂ → ℂ} (df : Differentiable ℂ f) {C K : ℝ}
@@ -354,7 +359,7 @@ theorem peak_uniform {c a g u x K : ℝ}
     (hm : 1/(R:ℝ) ≤ π/2) (hb : u*(L R/R)*Real.cosh K ≤ π/2)
     {v : Vec R} (hv : ‖v‖ = 1) (hloss : loss v ≤ c*(L R/R)*(2*π))
     {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ c*(L R/R)) :
-    density v t ≤ 9 * R / Real.exp (2*g*L R) := by
+    density v t ≤ 4 * R / Real.exp (2*g*L R) := by
   let M := Real.exp (g*L R)
   let h := 1/((R:ℝ)*M)
   have m1 : 1 ≤ M := Real.one_le_exp (by positivity)
@@ -385,9 +390,9 @@ theorem peak_uniform {c a g u x K : ℝ}
       show 0 ≤ g*L R*x^2 by positivity]
   have h6 : ‖whole v h ↑t‖ ≤ √(R:ℝ)/M := (le_div_iff₀ m0).mpr
     ((mul_le_mul_of_nonneg_left h5 (norm_nonneg _)).trans hh1)
-  have h7 := whole_close hv hh h2 t
-  rw [mul_assoc 2,h1] at h7
-  have h8 : ‖P v t‖ ≤ 3 * √(R:ℝ)/M := by
+  have h7 := whole_close hv hh t
+  rw [h1] at h7
+  have h8 : ‖P v t‖ ≤ 2 * √(R:ℝ)/M := by
     simp only [div_eq_mul_inv] at h6 h7 ⊢
     linarith only [h6,h7]
   unfold density
@@ -423,6 +428,52 @@ theorem eventually_scaled {g : ℝ} (hg : 0 < g) (c : ℝ) :
   filter_upwards [hf.eventually (gt_mem_nhds zero_lt_one)] with R hr
   exact (div_lt_one (Real.exp_pos _)).mp hr |>.le
 
+/-- The rectangle estimate on the real segment. -/
+theorem rectangle (hR : 0 < R) {v : Vec R} (hv : ‖v‖ = 1) {h T : ℝ}
+    (hh : 0 < h) (hs : h ≤ π / 2) (hl : loss v / (2 * π) ≤ T)
+    {a g K b : ℝ} (ha : 0 < a) (hg : 0 < g) (hk : 0 < K)
+    (hcorner : a * π ≤ g * K^2) (hb : 0 ≤ b) (ht : b * Real.cosh K ≤ π / 2)
+    (hside : (1 + 2 * T / h) * Real.exp (a * π * L R) ≤ √(R : ℝ))
+    {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ π) :
+    ‖whole v h ↑(b * (1 + Real.cos x))‖ ≤ √(R : ℝ) *
+      Real.exp ((R : ℝ) * b / 2 * Real.sin x - a * x * L R + g * L R * (π^2 - x^2)) := by
+  have hn : 0 ≤ L R := Real.log_nonneg (by exact_mod_cast hR)
+  have hp := peak hv hh hs ((div_le_iff₀ (by positivity : 0 < 2*π)).mp hl)
+    (mul_nonneg ha.le hn) (mul_nonneg hg.le hn) hk.le
+    (by linarith only [mul_le_mul_of_nonneg_right hcorner hn]) hb ht
+    ((mul_right_comm a (L R) π).symm ▸ hside) hx hx'
+  rw [show (R : ℝ) * b / 2 * Real.sin x - a * x * L R + g * L R * (π^2 - x^2) =
+      -(-((R : ℝ) / 2 * b) * Real.sin x + a * L R * x + g * L R * (x^2 - π^2)) by ring,
+    Real.exp_neg, ← div_eq_mul_inv]
+  exact (le_div_iff₀ (Real.exp_pos _)).mpr hp
+
+/-- Pointwise form of Proposition 2.2, with the same factor 2 as in the paper. -/
+theorem evacuation {c : ℝ} (hc : 0 < c) (hc' : c < 2 / π) :
+    ∃ g : ℝ, 0 < g ∧ ∀ᶠ R : ℕ in atTop, ∀ v : Vec R, ‖v‖ = 1 →
+      loss v / (2 * π) ≤ c * (Real.log R / R) →
+      ∀ t : ℝ, 0 ≤ t → t ≤ c * (Real.log R / R) →
+        ‖P v t‖ ≤ 2 * (R : ℝ) ^ ((1:ℝ) / 2 - g) := by
+  obtain ⟨x,u,a,g,K,hx,hx',hp,hu,he,ha,hg,hk,hK,hs,he'⟩ := peak_params c hc hc'
+  refine ⟨g, hg, ?_⟩
+  have hi : Tendsto (fun R : ℕ => 1 / (R : ℝ)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+  have hb : Tendsto (fun R => u * (L R / R) * Real.cosh K) atTop (𝓝 0) := by
+    simpa using (Ldiv.const_mul u).mul_const (Real.cosh K)
+  filter_upwards [eventually_gt_atTop 0, Ltop.eventually (eventually_gt_atTop 0),
+    eventually_scaled hg c, hi.eventually (gt_mem_nhds (by positivity : 0 < π/2)),
+    hb.eventually (gt_mem_nhds (by positivity : 0 < π/2))]
+    with R hR hL hn h0 h1
+  intro v hv hl t ht ht'
+  have hr : 0 < (R : ℝ) := by exact_mod_cast hR
+  have hz := (div_le_iff₀ (by positivity : 0 < 2*π)).mp hl
+  have h := peak_uniform hx hx' hp hu he ha hg hk hK hs he' hr hL hn h0.le h1.le hv hz ht ht'
+  apply le_of_sq_le_sq _ (by positivity)
+  apply h.trans
+  rw [Real.rpow_def_of_pos hr, mul_pow, sq (Real.exp _), ← Real.exp_add]
+  rw [show Real.log R * (1/2 - g) + Real.log R * (1/2 - g) =
+      Real.log R - 2 * g * Real.log R by ring, Real.exp_sub, Real.exp_log hr]
+  norm_num [L, ← mul_div_assoc]
+
 theorem step3 : H3 := by
   intro ε hε
   let k := (1-ε)*(2/π)
@@ -436,10 +487,10 @@ theorem step3 : H3 := by
   have hb : Tendsto (fun R => u*(L R/R)*Real.cosh K) atTop (𝓝 0) := by
     simpa using (Ldiv.const_mul u).mul_const (Real.cosh K)
   have ht : Tendsto (fun R => c*(L R/R)) atTop (𝓝 0) := by simpa using Ldiv.const_mul c
-  have hm : Tendsto (fun R => c*(2*π - 9*c*(L R / Real.exp (2*g*L R))))
+  have hm : Tendsto (fun R => c*(2*π - 4*c*(L R / Real.exp (2*g*L R))))
       atTop (𝓝 (c*(2*π))) := by
     simpa using (tendsto_const_nhds (x:=2*π) |>.sub
-      ((Lsmall (2*g) (by positivity) 1).const_mul (9*c))).const_mul c
+      ((Lsmall (2*g) (by positivity) 1).const_mul (4*c))).const_mul c
   filter_upwards [eventually_gt_atTop 0,Ltop.eventually (eventually_gt_atTop 0),
     eventually_scaled hg c,hi.eventually (gt_mem_nhds (by positivity : 0 < π/2)),
     hb.eventually (gt_mem_nhds (by positivity : 0 < π/2)),
@@ -450,13 +501,13 @@ theorem step3 : H3 := by
   intro v hv
   have hr : 0 < (R:ℝ) := by exact_mod_cast hR
   change 0 < L R at hL
-  change k*(2*π) < c*(2*π - 9*c*(L R / Real.exp (2*g*L R))) at h3
+  change k*(2*π) < c*(2*π - 4*c*(L R / Real.exp (2*g*L R))) at h3
   have hlr : 0 < L R / R := by positivity
   rw [show (1-ε) * (2/π * Real.log R / R) = k*(L R/R) by unfold k L; ring]
   by_cases hz : loss v ≤ c*(L R/R)*(2*π)
   · apply le_trans _ (loss_floor hv (mul_pos hc0 hlr).le h2.le
       (fun t => peak_uniform hx hx' hp hu he ha hg hk hK hs he' hr hL hn h0.le h1.le hv hz))
-    rw [show c*(L R/R)*(9*R/Real.exp (2*g*L R)) = 9*c*(L R/Real.exp (2*g*L R)) by field_simp]
+    rw [show c*(L R/R)*(4*R/Real.exp (2*g*L R)) = 4*c*(L R/Real.exp (2*g*L R)) by field_simp]
     linarith only [mul_le_mul_of_nonneg_right h3.le hlr.le]
   · exact le_trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hc1.le hlr.le)
       (by positivity)) (le_of_not_ge hz)

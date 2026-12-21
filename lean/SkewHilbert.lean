@@ -1,3 +1,3 @@
 module
 
-public import SkewHilbert.SpectralEdge
+public import SkewHilbert.Endpoint

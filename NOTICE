@@ -1,9 +1,9 @@
 The sharp norm deficit of the finite skew Hilbert matrix
-Lean formalization, derived from version 1.0.0
+Lean sources of repository release v1.1.0
 
 Copyright 2026 Chen Yanxi for the new material.
-All files in this snapshot are distributed under the Apache License, Version 2.0.
-The companion paper is linked separately and is not part of this snapshot.
+The files in this snapshot are distributed under the Apache License,
+Version 2.0. The separately linked manuscript is outside this snapshot.
 
 This software includes modified material from Left to Solve.
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
@@ -13,13 +13,23 @@ The notices in the Lean sources identify individual contributors.
 
 OEIS A076823. The formal problem statement is credited to deandradep-byte.
 The reduction, the proposed coefficient and the first two proofs are credited
-to dzako (Left to Solve PR 275806). The earlier order estimate is due to
+to dzako (Left to Solve PR 275806). An earlier order lower bound was proposed by
 nixhound. See the paper for the original mathematical references.
 
 The public precursor is at
 https://github.com/yxchen-leo/open-math-agents/tree/45cd8c20a88e1f34f8cac77503832a913a758e36/research/oeis-a076823
 
-Changes in this edition include splitting the proof into modules, porting to
+Changes in the earlier edition include splitting the proof into modules, porting to
 Lean 4.35.0, adding independent paper statements and providing verification
 tools. The original contributors retain credit for their respective work.
 OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
+
+Version 1.1.0 adds proofs for the variational minimum, sampling estimates,
+spectral endpoint and equivalence of formulations. It sharpens the smoothing
+bound and adds a second finite check. This version adapts verification tools
+from Chen Yanxi's record-lattice-triangles (Apache-2.0, revision 462f4b1).
+OpenAI Codex (gpt-6.3-astra) assisted with this revision.
+
+
+Full source and development history
+https://github.com/yxchen-leo/skew-hilbert-norm/tree/1cf14d2041bf9790fee87563e22361d09e9f6386

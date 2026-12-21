@@ -29,7 +29,7 @@ theorem norm_limit :
       atTop (𝓝 (2 / Real.pi)) := by
   sorry
 
-/-- Theorem 1.1, spectral formulation. The positive imaginary endpoint is attained
+/-- Theorem 1.1, spectral formulation. The upper imaginary endpoint is attained
 and no spectral value has greater imaginary part, including when n is one. -/
 theorem spectral_edge (n : ℕ) (hn : 0 < n) :
     (opNorm n : ℂ) * Complex.I ∈ spectrum ℂ (matrix n) ∧
@@ -41,6 +41,209 @@ theorem eigenvalue_limit (μ : ℕ → ℝ)
     (h : ∀ n : ℕ, 0 < n → IsGreatest (Complex.im '' spectrum ℂ (matrix n)) (μ n)) :
     Tendsto (fun n : ℕ => (n : ℝ) * (Real.pi - μ n) / Real.log n)
       atTop (𝓝 (2 / Real.pi)) := by
+  sorry
+
+open Asymptotics Complex
+open scoped Real InnerProductSpace
+
+def edge (μ : ℕ → ℝ) : Prop :=
+  ∀ n : ℕ, 2 ≤ n → 0 < μ n ∧ (μ n : ℂ) * I ∈ spectrum ℂ (matrix n) ∧
+    ∀ w ∈ spectrum ℂ (matrix n), w.im ≤ μ n
+
+def catalogue : Prop :=
+  ∃ c : ℝ, 0 < c ∧ (fun n : ℕ => π - opNorm n) ~[atTop]
+    (fun n : ℕ => c * Real.log n / n)
+
+theorem catalogue_solution : catalogue := by
+  sorry
+
+theorem size_one : opNorm 1 = 0 := by
+  sorry
+
+theorem positive_endpoint : edge opNorm := by
+  sorry
+
+theorem imaginary (n : ℕ) (z : ℂ) (hz : z ∈ spectrum ℂ (matrix n)) : z.re = 0 := by
+  sorry
+
+theorem largest_modulus (n : ℕ) (hn : 0 < n) :
+    IsGreatest ((fun z : ℂ => ‖z‖) '' spectrum ℂ (matrix n)) (opNorm n) := by
+  sorry
+
+theorem endpoint_eq (μ : ℕ → ℝ) (h : edge μ) (n : ℕ) (hn : 2 ≤ n) :
+    μ n = opNorm n := by
+  sorry
+
+theorem source_iff (μ : ℕ → ℝ) (h : edge μ) :
+    catalogue ↔ ∃ c : ℝ, (fun n : ℕ => π - μ n) ~[atTop]
+      (fun n : ℕ => c * Real.log n / n) := by
+  sorry
+
+theorem unique_constant (μ : ℕ → ℝ) (h : edge μ) (c : ℝ) :
+    ((fun n : ℕ => π - μ n) ~[atTop] (fun n : ℕ => c * Real.log n / n)) ↔ c = 2 / π := by
+  sorry
+
+abbrev Vec (n : ℕ) := EuclideanSpace ℂ (Fin n)
+
+def poly {n : ℕ} (v : Vec n) (t : ℝ) :=
+  ∑ j : Fin n, v j * exp (-(j.val : ℂ) * I * t)
+
+def moment {n : ℕ} (v : Vec n) :=
+  (∫ t in 0..2*π, t * ‖poly v t‖^2) / (2*π)
+
+theorem minimum (n : ℕ) (hn : 0 < n) :
+    IsLeast (moment '' {v : Vec n | ‖v‖ = 1}) (π - opNorm n) := by
+  sorry
+
+theorem parseval (n : ℕ) (v : Vec n) :
+    (∫ t in 0..2*π, ‖poly v t‖^2) = 2 * π * ‖v‖^2 := by
+  sorry
+
+theorem entry (n : ℕ) (j k : Fin n) :
+    (∫ t : ℝ in 0..2 * π, ((π : ℂ) - t) * exp (((j.val : ℂ) - k.val) * I * t)) =
+      (2 * π : ℂ) * (I * matrix n j k) := by
+  sorry
+
+theorem quadratic (n : ℕ) (v : Vec n) :
+    (↑(∫ t : ℝ in 0..2*π, (π - t) * ‖poly v t‖^2) : ℂ) =
+      (2 * π : ℂ) * ⟪v, I • (Matrix.toEuclideanCLM (𝕜 := ℂ) (n := Fin n) (matrix n) v)⟫_ℂ := by
+  sorry
+
+theorem first_moment (n : ℕ) (v : Vec n) :
+    ((∫ t in 0..2*π, (π - t) * ‖poly v t‖^2) / (2*π)) = π * ‖v‖^2 - moment v := by
+  sorry
+
+def average {n : ℕ} (v : Vec n) (h : ℝ) (z : ℂ) :=
+  ∑ j : Fin n, v j * ((∫ s : ℝ in 0..h, exp (j.val * I * s)) / (h : ℂ)) *
+    exp (((n:ℂ)/2 - j.val)*I*z)
+
+theorem smoothing {n : ℕ} {v : Vec n} (hv : ‖v‖ = 1) {h : ℝ} (hh : 0 < h) (t : ℝ) :
+    ‖poly v t‖ ≤ ‖average v h t‖ + √(n:ℝ) * (n*h) := by
+  sorry
+
+theorem backward {n : ℕ} {v : Vec n} {h t T : ℝ} (hh : 0 < h)
+    (ha : -π ≤ t-h) (hb : t ≤ 0)
+    (hl : (∫ t in 0..2*π, t * ‖poly v t‖^2) ≤ T * (2 * π)) :
+    ‖average v h t‖ ≤ √(2*T/h) := by
+  sorry
+
+theorem rectangle {n : ℕ} (hn : 0 < n) {v : Vec n} (hv : ‖v‖ = 1) {h T : ℝ}
+    (hh : 0 < h) (hs : h ≤ π / 2) (hl : moment v ≤ T)
+    {a g K b : ℝ} (ha : 0 < a) (hg : 0 < g) (hk : 0 < K)
+    (hcorner : a * π ≤ g * K^2) (hb : 0 ≤ b) (ht : b * Real.cosh K ≤ π / 2)
+    (hside : (1 + 2 * T / h) * Real.exp (a * π * Real.log n) ≤ √(n : ℝ))
+    {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ π) :
+    ‖average v h ↑(b * (1 + Real.cos x))‖ ≤ √(n : ℝ) *
+      Real.exp ((n : ℝ) * b / 2 * Real.sin x - a * x * Real.log n +
+        g * Real.log n * (π^2 - x^2)) := by
+  sorry
+
+theorem evacuation {c : ℝ} (hc : 0 < c) (hc' : c < 2 / π) :
+    ∃ g : ℝ, 0 < g ∧ ∀ᶠ n : ℕ in atTop, ∀ v : Vec n, ‖v‖ = 1 →
+      moment v ≤ c * (Real.log n / n) →
+      ∀ t : ℝ, 0 ≤ t → t ≤ c * (Real.log n / n) →
+        ‖poly v t‖ ≤ 2 * (n : ℝ) ^ ((1:ℝ) / 2 - g) := by
+  sorry
+
+def samples (n : ℕ) (f : ℝ → ℂ) (u : ℝ) : Vec n :=
+  WithLp.toLp 2 (fun j : Fin n => f ((j.val + u) / n))
+
+def energy (f : ℝ → ℂ) := ∫ x in (0:ℝ)..1, ‖f x‖^2
+
+def smooth (f d : ℝ → ℂ) : Prop :=
+  Continuous f ∧ Continuous d ∧ ∀ x ∈ Set.Ioo (0:ℝ) 1, HasDerivAt f (d x) x
+
+theorem increment_bound (n : ℕ) (hn : 0 < (n : ℝ)) {f d : ℝ → ℂ} (hf : smooth f d)
+    (u : ℝ) (hu : u ∈ Set.Icc (0:ℝ) 1) :
+    ‖samples n f u - samples n f 0‖^2 ≤ energy d / n := by
+  sorry
+
+theorem sample_energy (n : ℕ) (hn : 0 < (n : ℝ)) {f : ℝ → ℂ} (hf : Continuous f) :
+    (∫ u in (0:ℝ)..1, ‖samples n f u‖^2) = n * energy f := by
+  sorry
+
+theorem factor_bound {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ π) :
+    2 / π ≤ ‖∫ u in (0:ℝ)..1, exp (I*t*u)‖ := by
+  sorry
+
+theorem sampling_identity (n : ℕ) (hn : 0 < (n : ℝ)) {f : ℝ → ℂ}
+    (hf : Continuous f) (t : ℝ) :
+    (∫ u in (0:ℝ)..1, exp (I*t*u)) * poly (samples n f 0) (-t) +
+      (∫ u in (0:ℝ)..1, exp (I*t*u) * poly (samples n f u - samples n f 0) (-t)) =
+      (n:ℂ) * ∫ x : ℝ in (0:ℝ)..1, f x * exp (I*↑((n:ℝ)*t)*x) := by
+  sorry
+
+theorem sampling_lemma (n : ℕ) (hn : 0 < (n : ℝ)) {f d : ℝ → ℂ} (hf : smooth f d)
+    (hz : f 0 = 0) (ho : f 1 = 0) {B : ℝ}
+    (hB : ∀ k : ℝ, 0 ≤ k → ‖∫ x in (0:ℝ)..1, f x * exp (I*k*x)‖ ≤ B/(1+k)) :
+    let v := samples n f 0
+    let D := √(energy d)
+    let s := D / (√(n : ℝ) * ‖v‖)
+    |‖v‖ / √(n : ℝ) - √(energy f)| ≤ D / n ∧
+    (∫ t in 0..π, ‖poly v (-t)‖^2) ≤ 8 * (n * B^2 + 2 * π * (D^2 / n)) ∧
+    (v ≠ 0 → moment v ≤ (s + s^2) * ‖v‖^2 + (∫ t in 0..π, ‖poly v (-t)‖^2)) := by
+  sorry
+
+def wave (m : ℕ) (A x : ℝ) :=
+  ((x * (1-x) : ℝ) : ℂ)^m * exp (↑(A * (Real.log x - Real.log (1-x))) * I)
+
+def derivative (m : ℕ) (A x : ℝ) :=
+  wave m A x * (((m : ℂ) + 1)*(1 - 2*x) + (A : ℂ)*I)
+
+def mass (j : ℕ) := ∫ x in (0:ℝ)..1, (x*(1-x))^j
+
+theorem phase_regular (m : ℕ) (hm : 0 < m) (A : ℝ) :
+    smooth (wave (m+1) A) (derivative m A) := by
+  sorry
+
+theorem phase_mass (m : ℕ) (A : ℝ) :
+    energy (wave m A) = mass (2*m) := by
+  sorry
+
+theorem phase_norm (m : ℕ) (hm : 0 < m) {A : ℝ} (ha : 0 ≤ A) :
+    √(energy (derivative m A)) ≤ ((m:ℝ)+1+A) * √(mass (2*m)) := by
+  sorry
+
+theorem moment_recursion (j : ℕ) :
+    (j+1:ℝ) * mass j = (4*((j:ℝ)+1)+2) * mass (j+1) := by
+  sorry
+
+theorem mass_limit :
+    Tendsto (fun m : ℕ => √(mass (2*m) / mass (2*(m+1)))) atTop (𝓝 4) := by
+  sorry
+
+theorem fourier_decay (m : ℕ) {p : ℝ} (h0 : 0 < p) (hp : p < π) :
+    ∃ C : ℝ, 0 < C ∧ ∀ A k : ℝ, 0 ≤ k →
+      ‖∫ x in (0:ℝ)..1, wave (m+1) A x * exp (I*k*x)‖ ≤ C*Real.exp (-(A*p))/(1+k) := by
+  sorry
+
+/-- Rayleigh's principle applied after multiplication by i. -/
+theorem part1 : ∀ (R : ℕ) (M : ℝ), 0 ≤ M →
+    (opNorm R ≤ M ↔ ∀ x : EuclideanSpace ℂ (Fin R),
+      |(⟪x, Complex.I • (Matrix.toEuclideanCLM (𝕜 := ℂ) (n := Fin R) (matrix R) x)⟫_ℂ).re| ≤ M * ‖x‖^2) := by
+  sorry
+
+/-- The centered sawtooth quadratic form. -/
+theorem part2 : ∀ (R : ℕ) (x : EuclideanSpace ℂ (Fin R)),
+    (⟪x, Complex.I • (Matrix.toEuclideanCLM (𝕜 := ℂ) (n := Fin R) (matrix R) x)⟫_ℂ).re =
+    ((∫ t : ℝ in 0..2 * Real.pi, (Real.pi - t) *
+      ‖∑ j : Fin R, x j * Complex.exp (-(j.val : ℂ) * Complex.I * t)‖^2) / (2 * Real.pi)) := by
+  sorry
+
+/-- Uniform estimate on both edges by reflection. -/
+theorem part3 : ∀ ε : ℝ, 0 < ε → ∀ᶠ R : ℕ in atTop,
+    ∀ x : EuclideanSpace ℂ (Fin R),
+    |((∫ t : ℝ in 0..2 * Real.pi, (Real.pi - t) *
+      ‖∑ j : Fin R, x j * Complex.exp (-(j.val : ℂ) * Complex.I * t)‖^2) / (2 * Real.pi))| ≤
+      (Real.pi - (1-ε) * (2 / Real.pi * Real.log (R : ℝ) / R)) * ‖x‖^2 := by
+  sorry
+
+/-- Trial polynomials concentrated at the lower end of the interval. -/
+theorem part4 : ∀ ε : ℝ, 0 < ε → ∀ᶠ R : ℕ in atTop,
+    ∃ x : EuclideanSpace ℂ (Fin R), ‖x‖ = 1 ∧
+    Real.pi - (1+ε) * (2 / Real.pi * Real.log (R : ℝ) / R) ≤
+    ((∫ t : ℝ in 0..2 * Real.pi, (Real.pi - t) *
+      ‖∑ j : Fin R, x j * Complex.exp (-(j.val : ℂ) * Complex.I * t)‖^2) / (2 * Real.pi)) := by
   sorry
 
 end SkewHilbertClaim
