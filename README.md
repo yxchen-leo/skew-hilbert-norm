@@ -1,6 +1,6 @@
 # The sharp norm deficit of the finite skew Hilbert matrix
 
-**Chen Yanxi** · Manuscript dated 15 December 2026 · Typeset 18 December 2026 · 8 pages
+**Chen Yanxi** · Version 1.1.0 · 21 December 2026 · 10 pages
 
 [Read the paper](output/pdf/SkewHilbertNorm.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/skew-hilbert-norm/releases)
 
@@ -10,13 +10,21 @@ $$
 \lim_{R\to\infty}\frac{R(\pi-\lVert T_R\rVert)}{\log R}=\frac{2}{\pi}.
 $$
 
-Here $\log$ is the natural logarithm and $\lVert T_R\rVert$ is the largest singular value. The largest imaginary part of an eigenvalue equals $\lVert T_R\rVert$ for every positive size. This gives the same limit in the spectral formulation of the conjecture recorded in the [comment on OEIS A076823](https://oeis.org/A076823). The proof concerns that comment. The sequence definition is a separate question.
+Here $\log$ denotes the natural logarithm. The norm equals the largest singular value. It also equals the largest imaginary part of an eigenvalue, which is positive for $R\ge2$ and zero for $R=1$.
+
+## What problem does this answer?
+
+The conjecture in [Matthews, p. 1](http://www.numbertheory.org/PDFS/hilbert.pdf#page=1) is about the upper imaginary endpoint. The [OEIS A076823 comment](https://oeis.org/A076823) points to this problem. The sequence itself uses a different matrix.
+
+The [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/9355edad9bb8e73b85418d8e5b6e06df76b93b0e/statements/oeis-a076823.lean) asks for a positive constant in the norm asymptotic. The [Lean proof](lean/SkewHilbert/Endpoint.lean) identifies the two formulations and proves that the only possible constant is $2/\pi$. The [single-file proof](https://github.com/lefttosolve2/open-math-agents/pull/293679) was still under review on 21 December 2026.
 
 ## Reading the proof
 
-The [two-sided estimate](lean/SkewHilbert/LeadingConstant.lean) and [spectral interpretation](lean/SkewHilbert/SpectralEdge.lean) are formalized. The four rows of the table in Section 4 are checked independently by [integer and rational arithmetic](computations/finite.py). The paper makes no claim about a second asymptotic term.
+A [first moment](paper/sections/01-norm-and-moment.tex) represents the deficit. One-sided averaging limits concentration near the jump at zero. A vector sampled from a function with logarithmic phase gives the matching bound. The [outline](docs/proof-outline.md) gives the two estimates and their roles.
 
-The [proof outline](docs/proof-outline.md) follows the argument section by section. The [Lean guide](lean/README.md) describes the independent [statements](lean/Challenge.lean) and the solution. The [machine-readable mapping](formalization.yaml) lists the covered results and their scope.
+- The [Lean comparison](lean/comparator.json) covers 35 statements, including all six numbered results in Sections 1 to 3. The [declaration index](docs/lean-index.md) links to the proofs and 145 additional checks. The [formalization metadata](formalization.yaml) records their scope.
+- Two [independent computations](computations/README.md) check the finite table in Section 4.1. The limit proof uses neither calculation.
+- The [Palomar v1 entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000182&version=1) identifies the earlier three-statement snapshot.
 
 ## Reproduce the results
 
@@ -29,11 +37,11 @@ cd ..
 python scripts/verify_all.py
 ```
 
-To run just the exact examples, use `python scripts/check_computations.py`. For individual checks, an offline Mathlib checkout or the source package, see the [reproduction guide](docs/reproducibility.md). A PDF build leaves the checked-in manuscript unchanged.
+To check all four rows by both methods, use `python scripts/check_computations.py`. For individual checks, an offline Mathlib checkout or the source package, see the [reproduction guide](docs/reproducibility.md). A PDF build leaves the checked-in manuscript unchanged.
 
 ## Attribution and citation
 
-This manuscript and its accompanying formalization used OpenAI Codex (GPT-6) extensively. [Contributions and sources](docs/contributions.md) describes the roles of earlier contributors, the source history and AI assistance. This repository makes no claim of priority or peer review.
+This manuscript and its accompanying formalization used OpenAI Codex (GPT-6) extensively. OpenAI Codex (gpt-6.3-astra) assisted with the revision. [Contributions and sources](docs/contributions.md) describes the roles of earlier contributors, the source history and AI assistance. This repository makes no claim of priority or peer review.
 
 For the paper use the [BibTeX entry](citation.bib). The [citation file](CITATION.cff) also identifies the software version. [History](HISTORY.md) records the changes in this edition.
 

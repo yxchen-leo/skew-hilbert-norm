@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -19,8 +20,8 @@ for the article, its TeX sources and rendered copies. The software in this
 directory is under the Apache License, Version 2.0. See LICENSE, NOTICE and
 lean/UPSTREAM-NOTICE.txt for attribution, changes and license scope.
 
-The self-contained interface is in lean/Challenge.lean. Its three placeholders
-belong to the question only. The answers are in lean/Solution.lean. Each
+The self-contained interface is in lean/Challenge.lean. Its 35 placeholders
+belong to the question only. The proof modules are imported by lean/Solution.lean. Each
 interface is compiled separately. The scripts need Python 3.10+, Git, and
 the Lean installation selected by lean/lean-toolchain.
 
@@ -34,30 +35,45 @@ Run from this directory in a shell with Lean available through elan.
 
 The first check rebuilds the Lean files, reports axioms, compares the
 statements and replays the exported proof dependencies. The second checks
-finite examples independently.
+the finite calculations described in computations/README.md.
 
 Further documentation and a theorem index are available at
-https://github.com/yxchen-leo/skew-hilbert-norm
+https://github.com/yxchen-leo/skew-hilbert-norm/tree/v1.1.0
 """
 
 
 def gather() -> dict[str, bytes]:
     paper = ROOT / "paper"
-    parts = {"main.tex": (paper / "main.tex").read_bytes()}
-    for ref in re.findall(r"\\input\{([a-z0-9/-]+)\}", parts["main.tex"].decode("utf-8")):
-        path = ref + ".tex"
-        parts[path] = (paper / path).read_bytes()
+    parts = {}
+    pending = ["main.tex"]
+    while pending:
+        path = pending.pop()
+        if path in parts:
+            continue
+        source = paper / path
+        if not source.is_file() or source.is_symlink() or not source.resolve().is_relative_to(paper):
+            raise SystemExit(f"Invalid TeX source {path}")
+        parts[path] = source.read_bytes()
+        for ref in re.findall(r"\\input\{([a-z0-9/-]+)\}", parts[path].decode("utf-8")):
+            pending.append(ref + ".tex")
     tex = {p.relative_to(paper).as_posix() for p in paper.rglob("*.tex")}
     if tex != set(parts):
         raise SystemExit("TeX source inventory mismatch")
-    files = ["LICENSE", "NOTICE", "lean/UPSTREAM-NOTICE.txt", "lean/lean-toolchain",
+    files = ["LICENSE", "NOTICE", "computations/README.md", "lean/UPSTREAM-NOTICE.txt", "lean/lean-toolchain",
              "lean/lakefile.toml", "lean/lake-manifest.json", "lean/comparator.json",
-             "lean/audit.json", "scripts/CheckExports.lean", "scripts/check_axioms.py",
+             "lean/audit.json", "scripts/CheckTypes.lean", "scripts/check_axioms.py",
              "scripts/check_comparator.py", "scripts/check_lean.py",
-             "scripts/check_computations.py", "computations/finite.py",
-             "computations/expected.txt"]
-    files += [p.relative_to(ROOT).as_posix() for pattern in ("lean/*.lean", "lean/SkewHilbert/*.lean")
-              for p in ROOT.glob(pattern)]
+             "scripts/check_computations.py"]
+    files += ["computations/finite.py", "computations/expected.txt", "computations/elimination.py",
+              "verification/provenance.json"]
+    modules = json.loads((ROOT / "lean/audit.json").read_text("utf-8"))["modules"]
+    for row in modules:
+        name = row["module"]
+        if not re.fullmatch(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*", name):
+            raise SystemExit(f"Invalid Lean module {name}")
+        files.append("lean/" + name.replace(".", "/") + ".lean")
+    if len(set(files)) != len(files):
+        raise SystemExit("Duplicate ancillary entry")
     for name in files:
         file = ROOT / name
         if not file.is_file() or file.is_symlink() or not file.resolve().is_relative_to(ROOT):
@@ -72,7 +88,7 @@ def package(out: Path, test: bool, engine: str, cached: bool) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out, "w", compression=ZIP_STORED) as archive:
         for name in sorted(parts):
-            info = ZipInfo(name, (2026, 12, 15, 0, 0, 0))
+            info = ZipInfo(name, (2026, 12, 18, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, parts[name])

@@ -4,30 +4,31 @@ Lean 4.35.0 is fixed by [lean-toolchain](lean-toolchain). [lakefile.toml](lakefi
 
 ## Entry points
 
-- [Challenge.lean](Challenge.lean) imports Mathlib only and states three questions. Each deliberate `sorry` marks one proof obligation.
-- [Solution.lean](Solution.lean) imports [SkewHilbert.lean](SkewHilbert.lean) and proves the same three statements using the development. It never imports the challenge.
-- [comparator.json](comparator.json) names the three statements. It leaves no definition open for replacement. [audit.json](audit.json) adds 16 theorems and lists all 11 modules in build order.
-
-The question and answer intentionally have matching names in separate environments. Import `SkewHilbert` to use the library or `Solution` to use the paper-facing declarations. Importing both question and answer in one environment would duplicate the declarations.
+- Import [SkewHilbert](SkewHilbert.lean) for the library or [Solution](Solution.lean) for the paper statements. [Endpoint](SkewHilbert/Endpoint.lean) gives the correspondence with the original conjecture. [Grid](SkewHilbert/Grid.lean) proves the sampling lemma independently of the trial family.
+- [Challenge.lean](Challenge.lean) imports Mathlib and contains 35 deliberate proof holes. The same names occur in Solution in a separate environment. The two modules must be compiled separately.
+- [comparator.json](comparator.json) specifies the 35 statements. No definition is open for replacement. [audit.json](audit.json) adds 145 theorems. [Audit.lean](Audit.lean) asks for the axioms of all 180 declarations.
 
 ## Check locally
 
-Run `lake exe cache get` and `lake build` here. The question module produces three expected placeholder warnings. From the repository root run `python scripts/check_lean.py` to reconstruct the modules in fresh storage, compare the theorem statements and replay the exported dependencies. See the [reproduction guide](../docs/reproducibility.md) for the trust assumptions and the optional Linux command.
+Run `lake exe cache get` followed by `lake build` here. The 35 placeholder warnings in the question file are expected. From the repository root, `python scripts/check_lean.py` rebuilds the project in fresh storage, compares the statements and replays the solution and its dependencies in the kernel. See the [reproduction guide](../docs/reproducibility.md).
 
 ## Module order
 
 | Module | Direct imports |
 | --- | --- |
+| [Challenge](Challenge.lean) | `Mathlib` |
 | [SkewHilbert.Definitions](SkewHilbert/Definitions.lean) | `Mathlib` |
 | [SkewHilbert.Reduction](SkewHilbert/Reduction.lean) | `SkewHilbert.Definitions` |
 | [SkewHilbert.Moments](SkewHilbert/Moments.lean) | `SkewHilbert.Reduction` |
-| [SkewHilbert.LowerBound](SkewHilbert/LowerBound.lean) | `SkewHilbert.Moments` |
+| [SkewHilbert.Grid](SkewHilbert/Grid.lean) | `SkewHilbert.Moments` |
 | [SkewHilbert.LogPhase](SkewHilbert/LogPhase.lean) | `SkewHilbert.Moments` |
-| [SkewHilbert.Sampling](SkewHilbert/Sampling.lean) | `SkewHilbert.LowerBound`, `SkewHilbert.LogPhase` |
+| [SkewHilbert.LowerBound](SkewHilbert/LowerBound.lean) | `SkewHilbert.Moments` |
+| [SkewHilbert.Sampling](SkewHilbert/Sampling.lean) | `SkewHilbert.Grid`, `SkewHilbert.LowerBound`, `SkewHilbert.LogPhase` |
 | [SkewHilbert.LeadingConstant](SkewHilbert/LeadingConstant.lean) | `SkewHilbert.Sampling` |
 | [SkewHilbert.SpectralEdge](SkewHilbert/SpectralEdge.lean) | `SkewHilbert.LeadingConstant` |
-| [SkewHilbert](SkewHilbert.lean) | `SkewHilbert.SpectralEdge` |
+| [SkewHilbert.Endpoint](SkewHilbert/Endpoint.lean) | `SkewHilbert.SpectralEdge` |
+| [SkewHilbert](SkewHilbert.lean) | `SkewHilbert.Endpoint` |
 | [Solution](Solution.lean) | `SkewHilbert` |
-| [Challenge](Challenge.lean) | `Mathlib` |
+| [Audit](Audit.lean) | `Solution` |
 
-[Theorem map](../docs/theorem-map.md) · [Attribution](../docs/contributions.md) · [License scope](../NOTICE)
+[Theorem map](../docs/theorem-map.md) · [Declaration index](../docs/lean-index.md) · [Attribution](../docs/contributions.md) · [License scope](../NOTICE)

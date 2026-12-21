@@ -170,5 +170,33 @@ theorem gain_bound {A : ℝ} (h : ∀ x : Vec R, ‖x‖ = 1 → A * (2 * π) �
   rw [eq,abs_div,abs_sq] at hh
   exact (div_le_iff₀ (by have := norm_pos_iff.mpr hx; positivity)).mp hh
 
+theorem cauchyInt {f : ℝ → ℂ} (hf : Continuous f) {a b : ℝ} (hab : a ≤ b) :
+    ‖∫ t in a..b, f t‖^2 ≤ (b-a) * ∫ t in a..b, ‖f t‖^2 := by
+  rcases hab.eq_or_lt with e|h
+  · simp [e]
+  let s := (∫ t in a..b, ‖f t‖)/(b-a)
+  have he : (∫ t in a..b, ‖f t‖) = s*(b-a) := (div_mul_cancel₀ _ (sub_pos.mpr h).ne').symm
+  have aux := intervalIntegral.integral_mono_on (μ:=volume) hab
+    (f:=fun t => 2*s*‖f t‖ - s^2) (g:=fun t => ‖f t‖^2)
+    (Continuous.intervalIntegrable (by fun_prop) _ _)
+    (Continuous.intervalIntegrable (by fun_prop) _ _)
+    (fun t _ => by nlinarith [sq_nonneg (‖f t‖-s)])
+  rw [intervalIntegral.integral_sub (Continuous.intervalIntegrable (by fun_prop) _ _)
+    (continuous_const.intervalIntegrable _ _),intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const,smul_eq_mul,he] at aux
+  refine (pow_le_pow_left₀ (norm_nonneg _) (intervalIntegral.norm_integral_le_integral_norm hab) 2).trans ?_
+  rw [he]
+  linarith only [mul_le_mul_of_nonneg_left aux (sub_nonneg.mpr hab)]
+
+theorem swapBox {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c d : ℝ}
+    (ha : a ≤ b) (hc : c ≤ d) (f : ℝ → ℝ → E)
+    (hf : ContinuousOn (Function.uncurry f) (Set.Icc a b ×ˢ Set.Icc c d)) :
+    (∫ x in a..b, ∫ y in c..d, f x y) = (∫ y in c..d, ∫ x in a..b, f x y) := by
+  simp_rw [intervalIntegral.integral_of_le ha,intervalIntegral.integral_of_le hc]
+  apply integral_integral_swap
+  rw [Measure.prod_restrict]
+  exact (hf.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)).mono_set
+    (Set.prod_mono Set.Ioc_subset_Icc_self Set.Ioc_subset_Icc_self)
+
 end HilbertEdge
 end

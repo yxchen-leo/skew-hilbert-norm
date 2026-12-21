@@ -2,18 +2,18 @@
 
 ## From a matrix to a first moment
 
-[Section 1](../paper/sections/01-norm-and-moment.tex) writes the quadratic form of $iT_R$ as an integral against the sawtooth symbol. The coefficients of a unit vector give a trigonometric polynomial with mean square one. Reflection handles the other end of the spectrum. The norm deficit is the minimum first moment on $[0,2\pi]$.
+In [Section 1](../paper/sections/01-norm-and-moment.tex), multiplying the skew matrix by $i$ gives a Hermitian matrix with symmetric spectrum. For a unit vector $v$ the trigonometric polynomial $P_v$ with coefficients $v_j$ and frequencies $-j$ has mean square one. Its first moment with weight $t$ on $[0,2\pi]$, using normalized measure, is $\pi-\langle v,iT_Rv\rangle$. The minimum is attained and equals the norm deficit.
 
 ## Lower bound
 
-[Section 2](../paper/sections/02-lower-bound.tex) takes $T=c\log R/R$ with $0<c<2/\pi$. A small moment would force concentration near one side of the jump and very little mass on the other. A one-sided averaging bound feeds a maximum modulus argument in a rectangle. The resulting uniform estimate rules out that concentration. In Lean the final estimate is `HilbertEdge.step3`.
+[Section 2](../paper/sections/02-lower-bound.tex) takes $T=c(\log R)/R$ with $0<c<2/\pi$. Suppose the moment is at most $T$. A backward average controls the values just left of the jump at zero. Applying the maximum modulus principle on a rectangle gives a bound of $2R^{1/2-g}$ on $[0,T]$ for some $g>0$. The mass in that interval tends to zero uniformly. Taking the minimum gives the lower limit after letting $c$ approach $2/\pi$. In Lean, `HilbertEdge.step3` also estimates the reflected polynomial.
 
 ## Trial vector
 
-[Section 3](../paper/sections/03-logarithmic-phase.tex) samples a function with a logarithmic phase. Its discrete derivative controls the positive part of the moment. A contour shift bounds the unwanted negative Fourier mass. Choosing the parameters gives `HilbertEdge.step4`, the matching upper estimate. The two bounds squeeze the scaled gap to $2/\pi$.
+[Section 3](../paper/sections/03-logarithmic-phase.tex) samples a function with logarithmic phase. The discrete difference controls the moment on the first half of the period. On the second half the proof needs small Fourier mass. For fixed $m$ and $0<\theta<\pi$, shifting the contour gives a squared bound with a factor $R^{-2a\theta}$ when the phase parameter is $a\log R$. Taking $2a\theta>1$ makes the error negligible. The derivative term contributes at most $4a$ in the limit as $m$ grows. Letting $a$ decrease to $1/(2\pi)$ proves the matching upper bound. The trial vector estimate is `HilbertEdge.step4`.
 
-## Spectral interpretation and finite sections
+## Spectral formulation and finite sections
 
-The Hermitian calculation in [SpectralEdge.lean](../lean/SkewHilbert/SpectralEdge.lean) identifies the positive imaginary endpoint. [Section 4](../paper/sections/04-verification.tex) gives a separate determinant calculation to check the normalization and illustrate the slow approach to the limit.
+[SpectralEdge](../lean/SkewHilbert/SpectralEdge.lean) and [Endpoint](../lean/SkewHilbert/Endpoint.lean) relate the upper imaginary part to the operator norm. [Section 4](../paper/sections/04-verification.tex) gives separate finite checks for four sizes.
 
 [Theorem map](theorem-map.md) · [Paper](../output/pdf/SkewHilbertNorm.pdf)

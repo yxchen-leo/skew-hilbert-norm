@@ -118,7 +118,7 @@ theorem step1 : H1 := by
     exact (div_le_iff₀ (by positivity)).mpr (h x)
 
 
-private theorem moment (R : ℕ) (j k : Fin R) :
+theorem matrix_entry (R : ℕ) (j k : Fin R) :
     (∫ t : ℝ in 0..2 * Real.pi, ((Real.pi:ℂ) - t) *
       exp (((j.val:ℂ) - k.val) * I * t)) = (2 * Real.pi:ℂ) * (I * T R j k) := by
   by_cases e : j = k
@@ -158,7 +158,7 @@ private theorem moment (R : ℕ) (j k : Fin R) :
   ring_nf
   simp [I_sq]
 
-private theorem integral (R : ℕ) (x : EuclideanSpace ℂ (Fin R)) :
+theorem quadratic_integral (R : ℕ) (x : EuclideanSpace ℂ (Fin R)) :
     (↑(∫ t : ℝ in 0..2 * Real.pi, (Real.pi - t) *
       ‖∑ j : Fin R, x j * exp (-(j.val : ℂ) * I * t)‖^2) : ℂ) =
     (2 * Real.pi:ℂ) * ⟪x, I • (Matrix.toEuclideanCLM (𝕜 := ℂ) (n := Fin R) (T R) x)⟫_ℂ := by
@@ -194,12 +194,12 @@ private theorem integral (R : ℕ) (x : EuclideanSpace ℂ (Fin R)) :
   apply Finset.sum_congr rfl
   intro k _
   unfold f
-  rw [intervalIntegral.integral_const_mul,moment]
+  rw [intervalIntegral.integral_const_mul,matrix_entry]
   ring
 
 theorem step2 : H2 := by
   intro R x
-  have eq := congrArg Complex.re (integral R x)
+  have eq := congrArg Complex.re (quadratic_integral R x)
   apply (eq_div_iff (by positivity : 2 * Real.pi ≠ 0)).mpr
   rw [mul_comm]
   symm

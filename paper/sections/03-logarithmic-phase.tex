@@ -1,14 +1,15 @@
 \section{An upper bound by sampling a logarithmic phase}\label{s:upper}
 
-To bound the positive part of the first moment, it suffices to make one discrete derivative small. A separate estimate is needed for the negative frequencies, whose images in $[0,2\pi]$ are near $2\pi$. We first give a sampling lemma that separates these costs.
+For the reverse inequality in \eqref{e:variational} we construct $v$ by sampling a function on $[0,1]$. We control the contribution to $\Lag(v)$ from $[0,\pi]$ by the differences $v_{j+1}-v_j$, with $v_R=0$.
+On $[\pi,2\pi]$ the weight $t$ stays large. By periodicity we must therefore bound the integral of $|P_v(-t)|^2$ over $[0,\pi]$.
 
 \subsection{A sampling estimate}\label{s:sampling}
-Let $f\in C^1([0,1],\C)$ with $f(0)=f(1)=0$. Write $D=\norm{f'}_{L^2(0,1)}$ and suppose that
+Let $f\in C^1([0,1],\C)$ with $f(0)=f(1)=0$. For the differences we use $D=\norm{f'}_{L^2(0,1)}$. To estimate $P_v(-t)$ we assume that for some $B\ge0$
 \begin{equation}\label{e:neg}
  \left|\int_0^1 f(x)\ee^{\ii kx}\dd x\right|\le\frac{B}{1+k}
- \qquad(k\ge0).
+ \qquad(k\in\R,\ k\ge0).
 \end{equation}
-Only the indicated sign of the Fourier transform is required.
+The sign in \eqref{e:neg} agrees with that in $P_v(-t)$. We will use the bound at $k=Rt$.
 
 \begin{lemma}\label{l:sample}
 Set $v_j=f(j/R)$ and $N=\norm f_{L^2(0,1)}$. Then
@@ -24,7 +25,13 @@ If $v\ne0$ and $s=D/(\sqrt R\norm v)$, then
 
 \begin{proof}
 For $0\le u\le1$ put $v(u)_j=f((j+u)/R)$ and $w(u)=v(u)-v$.
-On each cell, Cauchy--Schwarz bounds the squared increment by $R^{-1}$ times the integral of $|f'|^2$ over that cell. Thus
+Cauchy--Schwarz on the $j$th interval gives
+\[
+ |w(u)_j|^2
+ =\left|\int_{j/R}^{(j+u)/R}f'(x)\dd x\right|^2
+ \le \frac1R\int_{j/R}^{(j+1)/R}|f'(x)|^2\dd x .
+\]
+Summing over $j$ and changing variables in the integral of $|v(u)_j|^2$ gives
 \begin{equation}\label{e:diff}
  \norm{w(u)}^2\le D^2/R,\qquad
  \int_0^1\norm{v(u)}^2\dd u=R N^2 .
@@ -37,45 +44,59 @@ Partitioning $[0,1]$ into the same cells gives
  =\left(\int_0^1\ee^{\ii tu}\dd u\right)P_v(-t)
     +\int_0^1\ee^{\ii tu}P_{w(u)}(-t)\dd u.
 \end{equation}
-For $0\le t\le\pi$, the coefficient of $P_v(-t)$ has modulus at least $2/\pi>1/2$.
+For $0<t\le\pi$, the modulus of the coefficient of $P_v(-t)$ is $2\sin(t/2)/t\ge 2/\pi>1/2$. At $t=0$ the coefficient is one.
 By \eqref{e:neg} the squared $L^2(0,\pi)$ norm of the left-hand side is bounded by
 \[
  \int_0^\pi \frac{R^2 B^2}{(1+Rt)^2}\dd t\le RB^2.
 \]
-For the last term of \eqref{e:res}, Cauchy--Schwarz in $u$, Parseval in $t$ and \eqref{e:diff} bound its squared norm by $2\pi D^2/R$. This proves \eqref{e:sample}.
-
-Finally $P_{w(1)}(t)=(\ee^{\ii t}-1)P_v(t)$ by the endpoint conditions.
-Writing $q(t)=|\ee^{\ii t}-1|$, Parseval gives
+The squared norm of the integral on the right of \eqref{e:res} is at most
 \[
- \mn\int_0^{2\pi}q(t)^2|P_v(t)|^2\dd t\le s^2\norm v^2 .
+ \int_0^1\int_0^{2\pi}|P_{w(u)}(-t)|^2\dd t\dd u
+ =2\pi\int_0^1\norm{w(u)}^2\dd u\le2\pi D^2/R
 \]
-The corresponding bound with $q(t)$ in place of $q(t)^2$ is $s\norm v^2$.
-For $0\le t\le\pi$ we have $q(t)\ge t/2$ and
+by Cauchy--Schwarz in $u$, Parseval in $t$ and \eqref{e:diff}.
+Solving \eqref{e:res} for $P_v(-t)$ and using $|a-b|^2\le2(|a|^2+|b|^2)$ proves \eqref{e:sample}.
+
+Finally $w(1)_j=v_{j+1}-v_j$, with $v_0=v_R=0$. Thus
+$P_{w(1)}(t)=(\ee^{\ii t}-1)P_v(t)$.
+Assume $v\ne0$. With $q(t)=|\ee^{\ii t}-1|$ and $\dd\mu=|P_v(t)|^2\dd t/(2\pi)$ on $[0,2\pi]$, Parseval and \eqref{e:diff} give
+\[
+ \int q^2\dd\mu=\norm{w(1)}^2\le D^2/R=s^2\norm v^2.
+\]
+Consequently
+\[
+ \int q\dd\mu\le\left(\int q^2\dd\mu\right)^{1/2}
+                 \left(\int\dd\mu\right)^{1/2}\le s\norm v^2.
+\]
+For $0\le t\le\pi$ we have $q(t)=2\sin(t/2)\ge2t/\pi\ge t/2$ and
 \[
  t-q(t)=\int_0^t(1-\cos(u/2))\dd u\le t^2/4\le q(t)^2 .
 \]
-Use $t\le q(t)+q(t)^2$ on the first half of the period and $t\le2\pi$ on the second. Periodicity now gives \eqref{e:es}.
+It follows that $t\le q(t)+q(t)^2$ on $[0,\pi]$. On $[\pi,2\pi]$ we use $t\le2\pi$ and $P_v(2\pi-t)=P_v(-t)$. Adding the two contributions proves \eqref{e:es}.
 \end{proof}
 
 \subsection{A family with small negative Fourier mass}
-Write $p(x)=x(1-x)$. Fix an integer $m\ge2$ and a real number $A>0$. On $0<x<1$ set
+We seek a family for which $D/N$ grows at most linearly in a parameter $A$ while $B$ in \eqref{e:neg} decays exponentially in $A$.
+Write $p(x)=x(1-x)$. For a fixed integer $m\ge2$ and $A>0$, define on $(0,1)$
 \begin{equation}\label{e:wave}
  f_A(x)=p(x)^m\exp\!\left(\ii A\log\frac{x}{1-x}\right).
 \end{equation}
-This function and its derivative extend continuously by zero at both endpoints. The derivative on the open interval is
+For $0<x<1$ we have
 \[
  f_A'(x)=p(x)^{m-1}\{m(1-2x)+\ii A\}
              \exp\!\left(\ii A\log\frac{x}{1-x}\right).
 \]
-For $M_j=\int_0^1p(x)^j\dd x$ we therefore have
+Since $m\ge2$, both $f_A$ and $f_A'$ extend continuously by zero to the endpoints. Thus $f_A$ meets the regularity and boundary conditions of Lemma~\ref{l:sample}. For $M_j=\int_0^1p(x)^j\dd x$ we obtain
 \begin{equation}\label{e:der}
  N=M_{2m}^{1/2},\qquad D\le(m+A)M_{2m-2}^{1/2},\qquad
  \lim_{m\to\infty}\sqrt{\frac{M_{2m-2}}{M_{2m}}}=4.
 \end{equation}
-The last equality follows by integrating the derivative of $(1-2x)p(x)^{j+1}$, which yields $(j+1)M_j=(4j+6)M_{j+1}$.
+For the limit in \eqref{e:der}, integrating the derivative of $(1-2x)p(x)^{j+1}$ gives $(j+1)M_j=(4j+6)M_{j+1}$. Hence each of the two successive ratios in $M_{2m-2}/M_{2m}$ tends to $4$.
+
+We estimate the integral in \eqref{e:neg} by translating the variable $\log(x/(1-x))$ in the positive imaginary direction.
 
 \begin{lemma}\label{l:shift}
-For $0<\theta<\pi$ there is a constant $C_{m,\theta}$, independent of $A>0$ and $k\ge0$, such that
+For each $0<\theta<\pi$ there is a constant $C_{m,\theta}>0$ such that, for all real $A>0$ and $k\ge0$,
 \begin{equation}\label{e:decay}
  \left|\int_0^1 f_A(x)\ee^{\ii kx}\dd x\right|
  \le C_{m,\theta}\frac{\ee^{-A\theta}}{1+k}.
@@ -83,15 +104,15 @@ For $0<\theta<\pi$ there is a constant $C_{m,\theta}$, independent of $A>0$ and 
 \end{lemma}
 
 \begin{proof}
-Translate $\log(x/(1-x))$ by $\ii y$. The induced map and its derivative are
+For $0\le y\le\theta$ the translation by $\ii y$ gives the change of variable
 \[
  d_y(x)=1-x+x\ee^{\ii y},\qquad
  z_y(x)=\frac{x\ee^{\ii y}}{d_y(x)},\qquad
  J_y(x)=\partial_x z_y(x)=\frac{\ee^{\ii y}}{d_y(x)^2}.
 \]
 We have $z_y(1-z_y)=p(x)J_y(x)$ and
-$\cos(\theta/2)\le |d_y(x)|\le1$ on $[0,1]\times[0,\theta]$.
-Define
+$|d_y(x)|^2=1-4p(x)\sin^2(y/2)$. Hence $\cos(\theta/2)\le |d_y(x)|\le1$ on $[0,1]\times[0,\theta]$.
+To justify the deformation without evaluating the complex logarithm at an endpoint, we use
 \[
  G(x,y)=f_A(x)\ee^{-Ay}J_y(x)^{m+1}\ee^{\ii k z_y(x)}.
 \]
@@ -102,8 +123,12 @@ For $0<x<1$, differentiation gives
 Indeed, $\partial_y z_y=\ii p(x)\partial_x z_y$ and
 $\partial_y J_y=\ii\partial_x(p(x)J_y)$, while
 $p f_A'=(mp'+\ii A)f_A$.
-All terms extend continuously to the closed rectangle. The flux on the two vertical sides vanishes. Integrating \eqref{e:flux} over the rectangle shows that the integral of $G(x,y)$ in $x$ is unchanged between $y=0$ and $y=\theta$.
-This argument avoids making a branch choice at either endpoint.
+Both sides of \eqref{e:flux} extend continuously to the closed rectangle and $\ii p(x)G(x,y)=0$ for $x=0,1$.
+Integrating \eqref{e:flux} gives
+\[
+ \int_0^1 f_A(x)\ee^{\ii kx}\dd x
+ =\int_0^1G(x,0)\dd x=\int_0^1G(x,\theta)\dd x .
+\]
 
 At $y=\theta$,
 \[
@@ -116,26 +141,39 @@ Since $m\ge2$ and $0\le p\le1/4$, we have
  \le \frac{p(x)}{1+k p(x)\sin\theta}
  \le \frac{1}{(1+k)\sin\theta}.
 \]
-The factor $|J_\theta|^{m+1}$ is bounded in terms of $m,\theta$ alone.
-Integrating gives \eqref{e:decay}.
+Since $|J_\theta|\le\cos(\theta/2)^{-2}$, integration at $y=\theta$ proves \eqref{e:decay} with $C_{m,\theta}=\cos(\theta/2)^{-2m-2}/\sin\theta$.
 \end{proof}
 
-\subsection{Choice of parameters and conclusion}
-Fix $a>1/(2\pi)$. Choose $\theta<\pi$ with $2a\theta>1$, set $A=a\log R$, and take the samples of $f_A$ from \eqref{e:wave}.
-For fixed $a,\theta,m$, Lemma~\ref{l:shift} gives $B=C_{m,\theta}R^{-a\theta}$ in Lemma~\ref{l:sample}.
-By \eqref{e:der}, $D=O_m(1+A)$. Thus
+\subsection{The upper limit of the scaled deficit}
+For any $a>1/(2\pi)$ we can fix $0<\theta<\pi$ with $2a\theta>1$. We take $A=a\log R$ for $R\ge2$ and sample $f_A$ as in Lemma~\ref{l:sample}.
+By Lemma~\ref{l:shift} we may use $B=C_{m,\theta}R^{-a\theta}$.
+With $a,\theta,m$ fixed, \eqref{e:der} gives $D=O(\log R)$. Hence
 \[
- RB^2+D^2/R=o(1),\qquad \norm v/\sqrt R\longrightarrow M_{2m}^{1/2}>0.
+ RB^2+D^2/R=O\bigl(R^{1-2a\theta}+(\log R)^2/R\bigr)=o(1).
 \]
-Consequently the contribution of the last term of \eqref{e:es} after division by $\norm v^2$ is $o(R^{-1})$. The other terms give
+By \eqref{e:norm}, $\norm v/\sqrt R\to M_{2m}^{1/2}>0$.
+In particular $v\ne0$ for large $R$, so by \eqref{e:sample} and \eqref{e:es},
+\[
+ \frac{\Lag(v)}{\norm v^2}
+ \le s+s^2+o(R^{-1}),\qquad
+ s=\frac{D}{\sqrt R\norm v}=O\left(\frac{\log R}{R}\right).
+\]
+After multiplication by $R/\log R$, the terms $s^2$ and $o(R^{-1})$ tend to zero. Indeed, by \eqref{e:der},
+\[
+ \frac{R}{\log R}s
+ \le\left(a+\frac m{\log R}\right)
+       \frac{M_{2m-2}^{1/2}}{\norm v/\sqrt R}.
+\]
+Using $v/\norm v$ in \eqref{e:variational} therefore gives
 \begin{align*}
  \limsup_{R\to\infty}\frac{R}{\log R}\gap_R
  &\le\limsup_{R\to\infty}\frac{R}{\log R}\frac{\Lag(v)}{\norm v^2}\\
  &\le a\sqrt{\frac{M_{2m-2}}{M_{2m}}}.
 \end{align*}
-First let $m$ tend to infinity and then let $a$ decrease to $1/(2\pi)$. We obtain the upper bound $2/\pi$. Together with \eqref{e:liminf} this proves Theorem~\ref{t:main}.
+Letting $m\to\infty$ in \eqref{e:der} gives an upper bound of $4a$ for every $a>1/(2\pi)$. As $a\downarrow1/(2\pi)$ we obtain $2/\pi$. Together with \eqref{e:liminf} this proves Theorem~\ref{t:main}.
 
 \begin{remark}
-The derivative of the phase in \eqref{e:wave} has minimum $4A$ at $x=1/2$.
-Raising $p$ to a large fixed power concentrates the derivative estimate there. The admissible contour angles approach $\pi$, so that the square of the small Fourier tail costs approximately $\ee^{-2\pi A}$. These two features explain the product $4\cdot(2\pi)^{-1}$.
+The phase in \eqref{e:wave} has derivative $A/p(x)$, with minimum $4A$ at $x=1/2$. The weights $p(x)^{2m}$ concentrate near this minimum as $m$ grows, which explains the factor $4$ in \eqref{e:der}.
+For each fixed $\theta<\pi$ in Lemma~\ref{l:shift}, the bound for $RB^2$ is $C_{m,\theta}^2 R^{1-2a\theta}$.
+Thus the threshold $1/(2\pi)$ for choosing $a$ comes from requiring $2a\theta>1$ at some fixed angle. The constant $C_{m,\theta}$ need not stay bounded as $\theta\uparrow\pi$.
 \end{remark}

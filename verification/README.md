@@ -1,29 +1,23 @@
 # Verification record
 
-Version 1.0.0 (manuscript) · Repository v1.0.1 · [Manifest and environment](manifest.json) · [SHA-256 inventory](SHA256SUMS)
+Version 1.1.0 · [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS) · [How to reproduce the checks](../docs/reproducibility.md)
 
-The 18 December 2026 layout update preserves the manuscript version. The [paper log](paper.log) covers the new PDF and source archive. The Lean log covers the unchanged proof sources.
-
-| Check | Recorded result |
+| Check | Result |
 | --- | --- |
-| [Lean reconstruction](lean.log) | 11 project modules built from source with the pinned dependencies |
-| Axiom audit | 19 declarations using only `Classical.choice`, `Quot.sound` and `propext` |
-| Independent interface | Three statements and their referenced definitions matched in `Lake.Check` |
-| Kernel | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
-| [Exact examples](computations.log) | All recorded values reproduced |
-| [Manuscript](paper.log) | Tectonic built the paper and its extracted archive. pdfLaTeX also compiled the archive. |
-| [Margins](../scripts/check_pdf.py) | All 8 pages passed the one-inch check, including running heads and page numbers. |
+| [Fresh build](lean.log) | 14 modules built from the pinned Lean and Mathlib sources with cached dependencies |
+| Axiom audit | 180 declarations, each using only `Classical.choice`, `Quot.sound` and `propext` |
+| Independent comparison | `Lake.Check` matched the 35 selected statements and their referenced definitions |
+| Kernel replay | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
+| [Finite examples](computations.log) | Both the exact determinant and interval elimination programs agree with all printed rows |
+| [Manuscript](paper.log) | Tectonic compiled the manuscript from source and again from a fresh extraction |
+| [Margins](../scripts/check_pdf.py) | All 10 pages passed the one-inch check, including running heads and page numbers |
 
-The three `sorry` placeholders belong exclusively to the deliberately separate challenge module. The proof modules contain none. The recorded comparison used the public Lake libraries on Windows. The optional Linux command has its own CI output.
+The separate `Challenge.lean` file contains 35 deliberate placeholders. The solution imports none of them. The comparison used the public Lake libraries and Lean kernel on Windows. The optional Linux comparator has its own CI output. The [theorem map](../docs/theorem-map.md) describes the relation of the formal statements to the mathematics in the paper.
 
-The four finite sections in Section 4 are checked by exact arithmetic. The limits of the formalization are documented in the [theorem map](../docs/theorem-map.md). The logs describe local checks. No priority determination or external mathematical review is implied.
+Run `python scripts/verify_release.py` to check the file inventory. The manifest covers the source files, PDF and logs. The checksum list also covers the manifest and excludes itself. Checksums establish file identity. They make no claim about mathematical novelty or peer review.
 
-Run `python scripts/verify_release.py` to verify the checkout. The manifest covers the material and logs. The checksum list additionally covers the manifest and excludes itself. A digest confirms consistency with this version. The [reproduction guide](../docs/reproducibility.md) explains how to rerun the checks.
+## Two source archives
 
-The GitHub release attaches a TeX-only `paper-source.zip` for the manuscript. The larger bundle below also contains Lean and Python files, so its digest is different.
+The release attachment `paper-source.zip` contains the TeX sources for the article. Its digest is `2a9c161fce35a0e3fb293082c0c8273fb00e367810aaabb24f3134b578949c12`.
 
-The deterministic source bundle `SkewHilbertNorm-arXiv.zip` has 34 entries. Recreate it with `python scripts/package_arxiv.py --test`. Its SHA-256 digest is
-
-```text
-717f4ebcaaeab1946340c5537ff27f391e766b0a0262e0f8e8d2facea57cbe42
-```
+Running `python scripts/package_arxiv.py --test` also includes the Lean library, verification scripts and programs for the examples. The resulting `SkewHilbertNorm-arXiv.zip` has 40 files. Its SHA-256 is `fcfb57415585049cf106f108303d4bf49b17070e0efa61d1f55f03a4bbbcea17`.

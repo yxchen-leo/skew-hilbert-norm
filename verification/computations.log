@@ -2,4 +2,8 @@ verified 8 norm floor at 10 digits 2.3542933667 scaled gap floor at 6 digits 3.0
 verified 32 norm floor at 10 digits 2.8958381750 scaled gap floor at 6 digits 2.269112
 verified 64 norm floor at 10 digits 3.0080543908 scaled gap floor at 6 digits 2.054986
 verified 128 norm floor at 10 digits 3.0697950660 scaled gap floor at 6 digits 1.894071
-PASS exact computations
+enclosed 8 norm 2.3542933667 scaled gap 3.028887
+enclosed 32 norm 2.8958381750 scaled gap 2.269112
+enclosed 64 norm 3.0080543908 scaled gap 2.054986
+enclosed 128 norm 3.0697950660 scaled gap 1.894071
+PASS two independent checks of all four printed rows

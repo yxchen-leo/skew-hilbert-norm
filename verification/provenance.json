@@ -1,0 +1,70 @@
+{
+  "repository": "https://github.com/lefttosolve2/open-math-agents",
+  "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/293679",
+  "checked": "2026-12-20T20:19:10+00:00",
+  "state_at_check": "OPEN",
+  "head": "53785218b04548b87dca1e6f45eeb51a63a82ee6",
+  "checked_revision": "59af3366d494c489958f9010282ce6c89f25b19b",
+  "statement": {
+    "path": "statements/oeis-a076823.lean",
+    "git_blob": "9d93eedd3e0e08662e4e842c23850c855c26800a",
+    "sha256": "bdf0e7698482d4ada1a875e736475c843c3d1d12fd7ca74f2356578940e3bb8b",
+    "source_revision": "f71f33fb1383971839c527a7008d631cb52f71d1",
+    "merged_revision": "9355edad9bb8e73b85418d8e5b6e06df76b93b0e",
+    "comparison": "T, normT and the existential proposition in Target agree with the upstream declarations after removing documentation and whitespace.",
+    "declarations_sha256": "3bb40d79fda12e64f5bb8d6a07e6c324a22e30b308a39baae16e7285a62d5105"
+  },
+  "proof": {
+    "path": "proofs/oeis-a076823.lean",
+    "git_blob": "e0b4402223faed92a33ae0698aeef1bb1d007b86",
+    "sha256": "2862e47b46177945af914ef2210240693efdeda621873e1b5dcf98e75a883235",
+    "comparison": "The PR proof has type_of% @OMA.S_oeis_a076823.main. The modular Lean 4.35 proof sharpens the smoothing bound, proves the sampling lemma in more generality and treats both statements explicitly.",
+    "baseline": "1e8a7a09cad5345208d53c32c1445bf343a8c9e0"
+  },
+  "reduction": {
+    "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/275806",
+    "head": "954eba6b63e20b3f3aa5f74519ea4249cc57ac97",
+    "comparison": "The definitions of H1 through H4 agree in the proposed reduction, the single-file submission and Reduction.lean, ignoring documentation and whitespace.",
+    "declarations_sha256": "131ad3fa0a8ebc3fcbf16d3a54f52ee3d11ecb4f614ee0634f3019cd982ec1e0"
+  },
+  "precursors": [
+    {
+      "url": "https://github.com/yxchen-leo/open-math-agents/blob/568886867fc860a28f9f55a1245b4913251c00cf/research/oeis-a076823/Proof.md",
+      "sha256": "0bc534db56d1be3e2471ac49d8695cc8c7c3572022d402eb20d0fad443a3e2cf"
+    },
+    {
+      "url": "https://github.com/yxchen-leo/open-math-agents/blob/45cd8c20a88e1f34f8cac77503832a913a758e36/research/oeis-a076823/A076823.lean",
+      "sha256": "0e4998486a082aacb1cbfa5f8afddebadc0ab2cae6f68c1b4e8f6bdb2b227726"
+    },
+    {
+      "url": "https://github.com/yxchen-leo/open-math-agents/blob/45cd8c20a88e1f34f8cac77503832a913a758e36/research/oeis-a076823/LeadingConstant.lean",
+      "sha256": "8c2e2c07a618ccf3dd73dfeff7ed5407ee77f222693eb98853efe63de0da8a31"
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://www.numbertheory.org/PDFS/hilbert.pdf",
+      "sha256": "a0209a2dcb1450ffd7303cb2ec490c2dad7c69f133e8494a3c63b794e69cb3a2"
+    },
+    {
+      "url": "https://msp.org/pjm/2013/265-1/pjm-v265-n1-p09-s.pdf",
+      "sha256": "1afc4edb22b6b026eda281d0f9f1a695466dae42362426a8c7161c8f88eab31e"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1303.1085",
+      "sha256": "52937676abba08b9faa6a3bf71438e0dd40bd5881a021816d97e6c1bf2c74c89"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/954eba6b63e20b3f3aa5f74519ea4249cc57ac97/reductions/oeis-a076823.R1.lean",
+      "sha256": "622c12ea3cca8d8445a02887d1293e98efb0f4b3ddb79389d776556b42832ed7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/954eba6b63e20b3f3aa5f74519ea4249cc57ac97/proofs/oeis-a076823.R1.H1.lean",
+      "sha256": "4daf35625d7929d1f63692cafbd2b2ced501916c9216626aa8872c9c72bed266"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/954eba6b63e20b3f3aa5f74519ea4249cc57ac97/proofs/oeis-a076823.R1.H2.lean",
+      "sha256": "c5157bf4c9a1636b826bc958b4396f2df1d456ae03c22f364c898346782870fa"
+    }
+  ]
+}

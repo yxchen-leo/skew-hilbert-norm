@@ -1,5 +1,12 @@
 # Version history
 
+## Version 1.1.0 · 21 December 2026
+
+- The revised paper distinguishes the norm, the largest imaginary part and the matrix in the OEIS sequence. It explains the two parameter limits and gives the finite intervals and their checks.
+- [Endpoint](lean/SkewHilbert/Endpoint.lean) proves attainment in (1.1), positivity for R ≥ 2 and equivalence with the eigenvalue question. [Grid](lean/SkewHilbert/Grid.lean) proves Lemma 3.1. The smoothing and average bounds now match (2.2) and (2.3).
+- The [theorem map](docs/theorem-map.md) links 35 independent statements, up from three. The [Lean index](docs/lean-index.md) lists all 180 public theorem checks.
+- A second calculation using outward-rounded interval arithmetic checks the finite examples. Both programs check the same printed table.
+
 ## Repository release v1.0.1 · 18 December 2026
 
 Make the matrix dimension and Euclidean operator norm explicit in the statement of the conjecture from the OEIS comment. The manuscript and proof sources are unchanged from the 18 December layout update.
