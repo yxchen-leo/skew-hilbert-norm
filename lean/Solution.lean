@@ -1,6 +1,10 @@
 module
 
 public import SkewHilbert
+public import SkewHilbert.HilbertConcentration
+public import SkewHilbert.HilbertAngle
+public import SkewHilbert.SignResults
+public import SkewHilbert.SignMinors
 
 /-!
 # Solution for the paper
@@ -14,14 +18,6 @@ noncomputable section
 namespace SkewHilbertClaim
 open Filter
 open scoped Topology
-
-/-- Zero diagonal, with row minus column in the denominator off the diagonal. -/
-def matrix (n : ℕ) : Matrix (Fin n) (Fin n) ℂ :=
-  fun j k => if j = k then 0 else 1 / ((j.val : ℂ) - (k.val : ℂ))
-
-/-- Euclidean operator norm on the complex coordinate space. -/
-def opNorm (n : ℕ) : ℝ :=
-  ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (n := Fin n) (matrix n)‖
 
 /-- Theorem 1.1. The sharp constant in the scaled norm deficit, with natural logarithm. -/
 theorem norm_limit :
@@ -45,14 +41,6 @@ theorem eigenvalue_limit (μ : ℕ → ℝ)
 
 open Asymptotics Complex
 open scoped Real InnerProductSpace
-
-def edge (μ : ℕ → ℝ) : Prop :=
-  ∀ n : ℕ, 2 ≤ n → 0 < μ n ∧ (μ n : ℂ) * I ∈ spectrum ℂ (matrix n) ∧
-    ∀ w ∈ spectrum ℂ (matrix n), w.im ≤ μ n
-
-def catalogue : Prop :=
-  ∃ c : ℝ, 0 < c ∧ (fun n : ℕ => π - opNorm n) ~[atTop]
-    (fun n : ℕ => c * Real.log n / n)
 
 theorem catalogue_solution : catalogue :=
   OMA.solution
@@ -83,14 +71,6 @@ theorem unique_constant (μ : ℕ → ℝ) (h : edge μ) (c : ℝ) :
     ((fun n : ℕ => π - μ n) ~[atTop] (fun n : ℕ => c * Real.log n / n)) ↔ c = 2 / π :=
   HilbertEdge.sharp_iff μ h c
 
-abbrev Vec (n : ℕ) := EuclideanSpace ℂ (Fin n)
-
-def poly {n : ℕ} (v : Vec n) (t : ℝ) :=
-  ∑ j : Fin n, v j * exp (-(j.val : ℂ) * I * t)
-
-def moment {n : ℕ} (v : Vec n) :=
-  (∫ t in 0..2*π, t * ‖poly v t‖^2) / (2*π)
-
 theorem minimum (n : ℕ) (hn : 0 < n) :
     IsLeast (moment '' {v : Vec n | ‖v‖ = 1}) (π - opNorm n) :=
   HilbertEdge.moment_min hn
@@ -112,10 +92,6 @@ theorem quadratic (n : ℕ) (v : Vec n) :
 theorem first_moment (n : ℕ) (v : Vec n) :
     ((∫ t in 0..2*π, (π - t) * ‖poly v t‖^2) / (2*π)) = π * ‖v‖^2 - moment v :=
   HilbertEdge.gain_eq v
-
-def average {n : ℕ} (v : Vec n) (h : ℝ) (z : ℂ) :=
-  ∑ j : Fin n, v j * ((∫ s : ℝ in 0..h, exp (j.val * I * s)) / (h : ℂ)) *
-    exp (((n:ℂ)/2 - j.val)*I*z)
 
 theorem smoothing {n : ℕ} {v : Vec n} (hv : ‖v‖ = 1) {h : ℝ} (hh : 0 < h) (t : ℝ) :
     ‖poly v t‖ ≤ ‖average v h t‖ + √(n:ℝ) * (n*h) :=
@@ -144,14 +120,6 @@ theorem evacuation {c : ℝ} (hc : 0 < c) (hc' : c < 2 / π) :
       ∀ t : ℝ, 0 ≤ t → t ≤ c * (Real.log n / n) →
         ‖poly v t‖ ≤ 2 * (n : ℝ) ^ ((1:ℝ) / 2 - g) :=
   HilbertEdge.evacuation hc hc'
-
-def samples (n : ℕ) (f : ℝ → ℂ) (u : ℝ) : Vec n :=
-  WithLp.toLp 2 (fun j : Fin n => f ((j.val + u) / n))
-
-def energy (f : ℝ → ℂ) := ∫ x in (0:ℝ)..1, ‖f x‖^2
-
-def smooth (f d : ℝ → ℂ) : Prop :=
-  Continuous f ∧ Continuous d ∧ ∀ x ∈ Set.Ioo (0:ℝ) 1, HasDerivAt f (d x) x
 
 theorem increment_bound (n : ℕ) (hn : 0 < (n : ℝ)) {f d : ℝ → ℂ} (hf : smooth f d)
     (u : ℝ) (hu : u ∈ Set.Icc (0:ℝ) 1) :
@@ -183,14 +151,6 @@ theorem sampling_lemma (n : ℕ) (hn : 0 < (n : ℝ)) {f d : ℝ → ℂ} (hf : 
     (∫ t in 0..π, ‖poly v (-t)‖^2) ≤ 8 * (n * B^2 + 2 * π * (D^2 / n)) ∧
     (v ≠ 0 → moment v ≤ (s + s^2) * ‖v‖^2 + (∫ t in 0..π, ‖poly v (-t)‖^2)) :=
   HilbertEdge.sampling_lemma hn hf hz ho hB
-
-def wave (m : ℕ) (A x : ℝ) :=
-  ((x * (1-x) : ℝ) : ℂ)^m * exp (↑(A * (Real.log x - Real.log (1-x))) * I)
-
-def derivative (m : ℕ) (A x : ℝ) :=
-  wave m A x * (((m : ℂ) + 1)*(1 - 2*x) + (A : ℂ)*I)
-
-def mass (j : ℕ) := ∫ x in (0:ℝ)..1, (x*(1-x))^j
 
 theorem phase_regular (m : ℕ) (hm : 0 < m) (A : ℝ) :
     smooth (wave (m+1) A) (derivative m A) :=

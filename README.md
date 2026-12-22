@@ -1,14 +1,20 @@
 # The sharp norm deficit of the finite skew Hilbert matrix
 
-**Chen Yanxi** · Lean 4.35.0 · [Release v1.1.0](https://github.com/yxchen-leo/skew-hilbert-norm/releases/tag/v1.1.0) · [Manuscript](https://github.com/yxchen-leo/skew-hilbert-norm/blob/1cf14d2041bf9790fee87563e22361d09e9f6386/output/pdf/SkewHilbertNorm.pdf) · [Complete development](https://github.com/yxchen-leo/skew-hilbert-norm/tree/1cf14d2041bf9790fee87563e22361d09e9f6386)
+**Chen Yanxi** · Lean 4.35.0 · [Release v1.2.0](https://github.com/yxchen-leo/skew-hilbert-norm/releases/tag/v1.2.0) · [Manuscript](https://github.com/yxchen-leo/skew-hilbert-norm/blob/95021446818c2388efc2ca19e850b4bc31f53269/output/pdf/SkewHilbertNorm.pdf) · [Complete development](https://github.com/yxchen-leo/skew-hilbert-norm/tree/95021446818c2388efc2ca19e850b4bc31f53269)
 
-[Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/skew-hilbert-norm/blob/1cf14d2041bf9790fee87563e22361d09e9f6386/docs/theorem-map.md)
+[Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/skew-hilbert-norm/blob/95021446818c2388efc2ca19e850b4bc31f53269/docs/theorem-map.md)
 
-For the zero-diagonal matrix with off-diagonal entries 1/(j−k), the gap between π and its Euclidean operator norm is asymptotic to (2/π)(log R)/R. The upper imaginary endpoint of the spectrum gives the same asymptotic. This version also proves the exact variational identity and the sampling estimates.
+For the finite skew Hilbert matrix we prove that the Euclidean norm deficit is asymptotic to (2/pi) log R / R. This is also the deficit of the upper imaginary endpoint. The Lean development includes the limiting coefficient and strict enclosures of the norm and scaled deficit in four finite dimensions.
 
-The [first version](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000182&version=1) compared three declarations. Here the formulations in the [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/293679) and [Matthews, p. 1](http://www.numbertheory.org/PDFS/hilbert.pdf#page=1) are related explicitly. The norm and the largest imaginary part agree in every positive order. The latter is positive from order two on. The [OEIS A076823 comment](https://oeis.org/A076823) refers to this question. The sequence definition concerns the Hankel matrix.
+For each positive integer $R$, let $T_R$ be the real $R\times R$ matrix with zero diagonal and entry $1/(j-k)$ in row $j$, column $k$ when $j\ne k$. Theorem 1.1 determines the leading term of the Euclidean operator norm deficit.
 
-The formal statement in the catalogue is due to [deandradep-byte](https://github.com/lefttosolve2/open-math-agents/pull/124023). [dzako](https://github.com/lefttosolve2/open-math-agents/pull/275806) proposed the coefficient, reduced the claim to two estimates and supplied the Rayleigh and Fourier proofs. The order lower estimate is discussed in [note 1216266](https://lefttosolve.com/api/desk/board?problem=oeis-a076823&since=1215785). The present work supplies both sharp estimates and identifies the coefficient.
+$$
+\lim_{R\to\infty}\frac{R(\pi-\lVert T_R\rVert)}{\log R}=\frac{2}{\pi}.
+$$
+
+Here $\log$ denotes the natural logarithm. The norm equals the largest singular value. It also equals the largest imaginary part of an eigenvalue, which is positive for $R\ge2$ and zero for $R=1$.
+
+The [comment on OEIS A076823](https://oeis.org/A076823) points to [Matthews, p. 1](http://www.numbertheory.org/PDFS/hilbert.pdf#page=1). The sequence concerns a different Hankel matrix. Here the spectral endpoint and norm formulations agree for all dimensions at least two. The finite calculations cover orders 8, 32, 64 and 128.
 
 ## Compared statements
 
@@ -47,12 +53,22 @@ The formal statement in the catalogue is due to [deandradep-byte](https://github
 - `SkewHilbertClaim.part2`. Proposition 1.2. Integral expression for the real part of the Hermitian form (H2).
 - `SkewHilbertClaim.part3`. Section 2. Uniform estimate on both ends by reflection, implying (2.6) via H1 and H2 (H3).
 - `SkewHilbertClaim.part4`. Section 3.3. Existence of a normalized trial vector for each relative error and all large R (H4).
+- `HilbertEdge.phase_speed`. Remark 3.3. The derivative of the phase is A divided by the bump.
+- `HilbertEdge.speed_min`. Remark 3.3. For A positive the phase speed has its unique minimum 4A at one half.
+- `HilbertEdge.center_variance`. Remark 3.3. Exact second moment about the midpoint of the normalized weight.
+- `HilbertEdge.mass_away`. Remark 3.3. Quantitative tail bound by the variance divided by the square of the radius.
+- `HilbertEdge.concentration`. Remark 3.3. For every positive radius the normalized mass outside the central interval tends to zero.
+- `HilbertEdge.contour_constant`. Lemma 3.2. The shifted Fourier integral with the exact constant chosen in the manuscript.
+- `HilbertEdge.constant_limit`. Remark 3.3. The displayed choice of contour constant tends to infinity as the angle tends to pi from below.
+- `HilbertEdge.fixed_angle_iff`. Remark 3.3. For each fixed positive prefactor a decaying power bound at some fixed angle exists if and only if a exceeds the threshold.
+- `HilbertEdge.FiniteSigns.all_minors`. Section 4.1. Equation (4.1) at every printed size with the prescribed least common multiples.
+- `HilbertEdge.FiniteSigns.all_rows`. Section 4.1. All four pairs of norm and scaled-deficit enclosures as printed.
 
-The catalogue asks for some positive coefficient. For the eigenvalue in Matthews, the existence questions are equivalent and Lean identifies the unique possible coefficient. The sequence in the title of OEIS A076823 uses a different matrix. The determinant recurrence, the two computations and the printed decimals in Section 4.1 are separate from the formal proof. No second term is asserted.
+The OEIS comment points to the skew Hilbert matrix. The sequence title concerns a different matrix. The catalogue asks for a positive constant in the norm asymptotic. The spectral endpoint and norm formulations agree at every size R ≥ 2 and the constant is 2/pi. Size one is treated separately. The formal finite estimates use Mathlib bounds for pi and log two, independently of the constants in the two Python programs.
 
 ## Verification
 
-The only allowed axioms are `Classical.choice`, `Quot.sound` and `propext`. The independent statement file imports no proof modules. Its 35 placeholders specify the questions. The solution supplies the proofs. The configuration, sources of the proofs and pinned dependencies are identical to those in the linked release.
+The only allowed axioms are `Classical.choice`, `Quot.sound` and `propext`. The independent statement file imports no proof modules. Its 45 placeholders specify the questions. The solution supplies the proofs. The configuration, sources of the proofs and pinned dependencies are identical to those in the linked release.
 
 From the repository root, with Git and elan installed, run the following commands. The final command uses Linux with bubblewrap and user namespaces enabled.
 
@@ -63,10 +79,10 @@ lake build Challenge Solution
 lake comparator --config comparator.json
 ```
 
-For additional axiom reports and portable replay, use the [verification instructions](https://github.com/yxchen-leo/skew-hilbert-norm/blob/1cf14d2041bf9790fee87563e22361d09e9f6386/docs/reproducibility.md) in the source release. The [workflow](.github/workflows/palomar.yml) calls the full Palomar mechanical preflight.
+For additional axiom reports and portable replay, use the [verification instructions](https://github.com/yxchen-leo/skew-hilbert-norm/blob/95021446818c2388efc2ca19e850b4bc31f53269/docs/reproducibility.md) in the source release. The [workflow](.github/workflows/palomar.yml) calls the full Palomar mechanical preflight.
 
 ## Authorship and use
 
-Chen Yanxi is the author and maintainer. OpenAI Codex assisted extensively in research, proof development, writing and validation. [Contributions](https://github.com/yxchen-leo/skew-hilbert-norm/blob/1cf14d2041bf9790fee87563e22361d09e9f6386/docs/contributions.md) and [formalization.yaml](formalization.yaml) record the sources, earlier results and model attribution. Independent peer review is unconfirmed and priority is unknown.
+Chen Yanxi is the author and maintainer. OpenAI Codex assisted extensively in research, proof development, writing and validation. [Contributions](https://github.com/yxchen-leo/skew-hilbert-norm/blob/95021446818c2388efc2ca19e850b4bc31f53269/docs/contributions.md) and [formalization.yaml](formalization.yaml) record the sources, earlier results and model attribution. Independent peer review is unconfirmed and priority is unknown.
 
 The contents of this branch are distributed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The manuscript retains its separate copyright.

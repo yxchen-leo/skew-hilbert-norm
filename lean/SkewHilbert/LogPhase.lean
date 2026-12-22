@@ -17,7 +17,6 @@ variable {R : ℕ}
 /-! Trial functions. The change of variable below is a complex shift of the
 logarithm of the odds. Its validity is proved by integrating a derivative
 identity on a compact rectangle. -/
-abbrev bump (x : ℝ) := x * (1-x)
 def osc (A x : ℝ) := exp (↑(A * (Real.log x - Real.log (1-x))) * I)
 def wave (m : ℕ) (A x : ℝ) := (bump x:ℂ)^m * osc A x
 

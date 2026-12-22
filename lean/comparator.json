@@ -36,7 +36,17 @@
     "SkewHilbertClaim.part1",
     "SkewHilbertClaim.part2",
     "SkewHilbertClaim.part3",
-    "SkewHilbertClaim.part4"
+    "SkewHilbertClaim.part4",
+    "HilbertEdge.phase_speed",
+    "HilbertEdge.speed_min",
+    "HilbertEdge.center_variance",
+    "HilbertEdge.mass_away",
+    "HilbertEdge.concentration",
+    "HilbertEdge.contour_constant",
+    "HilbertEdge.constant_limit",
+    "HilbertEdge.fixed_angle_iff",
+    "HilbertEdge.FiniteSigns.all_minors",
+    "HilbertEdge.FiniteSigns.all_rows"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -75,9 +75,130 @@
       ]
     },
     {
+      "module": "SkewHilbert.HilbertConcentration",
+      "imports": [
+        "SkewHilbert.Sampling",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+      ]
+    },
+    {
+      "module": "SkewHilbert.HilbertAngle",
+      "imports": [
+        "SkewHilbert.Sampling",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignRecursion",
+      "imports": []
+    },
+    {
+      "module": "SkewHilbert.SignOrder8",
+      "imports": [
+        "SkewHilbert.SignRecursion"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignOrder32",
+      "imports": [
+        "SkewHilbert.SignRecursion"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignOrder64",
+      "imports": [
+        "SkewHilbert.SignRecursion"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignOrder128",
+      "imports": [
+        "SkewHilbert.SignRecursion"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignMatrix",
+      "imports": [
+        "SkewHilbert.SignRecursion",
+        "Mathlib.LinearAlgebra.Matrix.Adjugate",
+        "Mathlib.Basic.Complex.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignRows",
+      "imports": [
+        "SkewHilbert.SignMatrix",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignArithmetic",
+      "imports": [
+        "SkewHilbert.SignRows"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignPivot",
+      "imports": [
+        "SkewHilbert.SignArithmetic"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignSound",
+      "imports": [
+        "SkewHilbert.SignPivot"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignForm",
+      "imports": [
+        "SkewHilbert.SignSound"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignNorm",
+      "imports": [
+        "SkewHilbert.SignForm",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "SkewHilbert.Endpoint"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignResults",
+      "imports": [
+        "SkewHilbert.SignNorm",
+        "SkewHilbert.SignOrder8",
+        "SkewHilbert.SignOrder32",
+        "SkewHilbert.SignOrder64",
+        "SkewHilbert.SignOrder128"
+      ]
+    },
+    {
+      "module": "SkewHilbert.SignMinors",
+      "imports": [
+        "SkewHilbert.SignSound",
+        "SkewHilbert.SignOrder8",
+        "SkewHilbert.SignOrder32",
+        "SkewHilbert.SignOrder64",
+        "SkewHilbert.SignOrder128"
+      ]
+    },
+    {
       "module": "Solution",
       "imports": [
-        "SkewHilbert"
+        "SkewHilbert",
+        "SkewHilbert.HilbertConcentration",
+        "SkewHilbert.HilbertAngle",
+        "SkewHilbert.SignResults",
+        "SkewHilbert.SignMinors"
       ]
     },
     {
@@ -232,6 +353,67 @@
     "OMA.solution",
     "HilbertEdge.imaginary",
     "HilbertEdge.top_eigenvalue",
-    "HilbertEdge.eigenvalue_limit"
+    "HilbertEdge.eigenvalue_limit",
+    "HilbertEdge.angle_possible",
+    "HilbertEdge.angular_power",
+    "HilbertEdge.line_bound",
+    "HilbertEdge.angle_pos",
+    "HilbertEdge.jacobian_bound",
+    "HilbertEdge.FiniteSigns.below8",
+    "HilbertEdge.FiniteSigns.above8",
+    "HilbertEdge.FiniteSigns.below32",
+    "HilbertEdge.FiniteSigns.above32",
+    "HilbertEdge.FiniteSigns.below64",
+    "HilbertEdge.FiniteSigns.above64",
+    "HilbertEdge.FiniteSigns.below128",
+    "HilbertEdge.FiniteSigns.above128",
+    "HilbertEdge.FiniteSigns.diagonal",
+    "HilbertEdge.FiniteSigns.corner",
+    "HilbertEdge.FiniteSigns.translated",
+    "HilbertEdge.FiniteSigns.hermitian",
+    "HilbertEdge.FiniteSigns.reflected",
+    "HilbertEdge.FiniteSigns.reversed",
+    "HilbertEdge.FiniteSigns.cofactor",
+    "HilbertEdge.FiniteSigns.determinant_step",
+    "HilbertEdge.FiniteSigns.embed_zero",
+    "HilbertEdge.FiniteSigns.digits_cons",
+    "HilbertEdge.FiniteSigns.zrev",
+    "HilbertEdge.FiniteSigns.first_flux",
+    "HilbertEdge.FiniteSigns.shift_vector",
+    "HilbertEdge.FiniteSigns.shift_zero",
+    "HilbertEdge.FiniteSigns.leading_entry",
+    "HilbertEdge.FiniteSigns.first_row",
+    "HilbertEdge.FiniteSigns.embed_mix",
+    "HilbertEdge.FiniteSigns.embed_next",
+    "HilbertEdge.FiniteSigns.vector_step",
+    "HilbertEdge.FiniteSigns.shifted_residual",
+    "HilbertEdge.FiniteSigns.pivot_extend",
+    "HilbertEdge.FiniteSigns.lift_pivot",
+    "HilbertEdge.FiniteSigns.verify_sound",
+    "HilbertEdge.FiniteSigns.checked",
+    "HilbertEdge.FiniteSigns.determinant_sign",
+    "HilbertEdge.FiniteSigns.form_conj",
+    "HilbertEdge.FiniteSigns.at_pivot",
+    "HilbertEdge.FiniteSigns.form_sub",
+    "HilbertEdge.FiniteSigns.shorter",
+    "HilbertEdge.FiniteSigns.completion",
+    "HilbertEdge.FiniteSigns.positive_succ",
+    "HilbertEdge.FiniteSigns.positive_form",
+    "HilbertEdge.FiniteSigns.negative_witness",
+    "HilbertEdge.FiniteSigns.at_scale",
+    "HilbertEdge.FiniteSigns.real_form",
+    "HilbertEdge.FiniteSigns.norm_upper",
+    "HilbertEdge.FiniteSigns.norm_lower",
+    "HilbertEdge.FiniteSigns.decimals",
+    "HilbertEdge.FiniteSigns.signs8",
+    "HilbertEdge.FiniteSigns.row8",
+    "HilbertEdge.FiniteSigns.signs32",
+    "HilbertEdge.FiniteSigns.row32",
+    "HilbertEdge.FiniteSigns.signs64",
+    "HilbertEdge.FiniteSigns.row64",
+    "HilbertEdge.FiniteSigns.signs128",
+    "HilbertEdge.FiniteSigns.row128",
+    "HilbertEdge.FiniteSigns.minor_pos",
+    "HilbertEdge.FiniteSigns.signs_to_brackets"
   ]
 }

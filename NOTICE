@@ -1,5 +1,5 @@
 The sharp norm deficit of the finite skew Hilbert matrix
-Lean sources of repository release v1.1.0
+Lean sources of repository release v1.2.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The files in this snapshot are distributed under the Apache License,
@@ -21,8 +21,8 @@ https://github.com/yxchen-leo/open-math-agents/tree/45cd8c20a88e1f34f8cac7750383
 
 Changes in the earlier edition include splitting the proof into modules, porting to
 Lean 4.35.0, adding independent paper statements and providing verification
-tools. The original contributors retain credit for their respective work.
-OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
+tools in the full release. The original contributors retain credit for their respective work.
+OpenAI Codex (GPT-6) was used extensively. See the full release for contribution details.
 
 Version 1.1.0 adds proofs for the variational minimum, sampling estimates,
 spectral endpoint and equivalence of formulations. It sharpens the smoothing
@@ -30,6 +30,9 @@ bound and adds a second finite check. This version adapts verification tools
 from Chen Yanxi's record-lattice-triangles (Apache-2.0, revision 462f4b1).
 OpenAI Codex (gpt-6.3-astra) assisted with this revision.
 
+Version 1.2.0 adds formal proofs of concentration, the angular threshold,
+the determinant signs and the decimal enclosures. OpenAI Codex
+(gpt-6.3-astra) assisted with this revision.
 
 Full source and development history
-https://github.com/yxchen-leo/skew-hilbert-norm/tree/1cf14d2041bf9790fee87563e22361d09e9f6386
+https://github.com/yxchen-leo/skew-hilbert-norm/tree/95021446818c2388efc2ca19e850b4bc31f53269
