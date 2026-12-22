@@ -108,7 +108,7 @@
     "docs/proof-outline.md": "8afa594b8d410ee28198e6cd696598bb6326bafe887a34f6be69c83a86914a71",
     "docs/reproducibility.md": "78027bc65021e24208f47574f91dac3d2fce80e957088d49c640357effde118b",
     "docs/theorem-map.md": "f9a7971daf9e29f625b5ea814283fa90038f82cf1fe38f9c50919229847aa1bd",
-    "formalization.yaml": "9fa649d80eead89d5a4b9534aeb5614572acc2968ab6301e5039935c18351aa2",
+    "formalization.yaml": "b3a55252077af6431ed1b56d500da465560770b0f78bde8cdc645a7290343cb3",
     "lean/Audit.lean": "cdab80f01f95c49d2d5ce4fae70ed0556bdbe5237e4fd3db6fa0917bcf8cf1db",
     "lean/Challenge.lean": "747e86a3936cc39ed2108b3ae13ef2666cf7bad68e690e2aeebadb99934b1045",
     "lean/README.md": "0ac631dab95254a85f705841418e50a82ce7dc769876b17b714dcd7e5838de1f",

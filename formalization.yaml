@@ -23,7 +23,7 @@ sources:
 - title: OEIS A076823, comment on the Montgomery conjecture
   id: https://oeis.org/A076823
   type: web-post
-  relationship: formalizes
+  relationship: background
   note: The comment points to Matthews. The sequence records characteristic polynomial coefficients of
     a Hankel matrix and is outside this project.
 - title: On generalized weighted Hilbert matrices
