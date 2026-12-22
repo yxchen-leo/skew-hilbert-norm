@@ -173,7 +173,22 @@ Using $v/\norm v$ in \eqref{e:variational} therefore gives
 Letting $m\to\infty$ in \eqref{e:der} gives an upper bound of $4a$ for every $a>1/(2\pi)$. As $a\downarrow1/(2\pi)$ we obtain $2/\pi$. Together with \eqref{e:liminf} this proves Theorem~\ref{t:main}.
 
 \begin{remark}
-The phase in \eqref{e:wave} has derivative $A/p(x)$, with minimum $4A$ at $x=1/2$. The weights $p(x)^{2m}$ concentrate near this minimum as $m$ grows, which explains the factor $4$ in \eqref{e:der}.
-For each fixed $\theta<\pi$ in Lemma~\ref{l:shift}, the bound for $RB^2$ is $C_{m,\theta}^2 R^{1-2a\theta}$.
-Thus the threshold $1/(2\pi)$ for choosing $a$ comes from requiring $2a\theta>1$ at some fixed angle. The constant $C_{m,\theta}$ need not stay bounded as $\theta\uparrow\pi$.
+Two features of the trial functions explain the constant $2/\pi$.
+First, the derivative $A/p(x)$ of the phase in \eqref{e:wave} has
+its minimum $4A$ at $x=1/2$. The mass of the trial function
+concentrates there. Indeed, since $(x-1/2)^2=1/4-p(x)$,
+the recurrence for $M_j$ gives
+\[
+ \frac{1}{M_j}\int_0^1(x-1/2)^2p(x)^j\dd x
+ =\frac14-\frac{M_{j+1}}{M_j}=\frac{1}{4(2j+3)}.
+\]
+With $j=2m$, the fraction of the mass outside $|x-1/2|<r$
+is at most $1/(4(4m+3)r^2)$ for every $r>0$.
+
+Second, for the bound $B=C_{m,\theta}R^{-a\theta}$,
+we have $RB^2=C_{m,\theta}^2 R^{1-2a\theta}$.
+This tends to zero for some fixed $0<\theta<\pi$ exactly
+when $a>1/(2\pi)$. The explicit constant in
+Lemma~\ref{l:shift} tends to infinity as $\theta\uparrow\pi$,
+so the angle is fixed before taking the limit in $R$.
 \end{remark}

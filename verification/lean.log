@@ -21,6 +21,22 @@ BUILD SkewHilbert.LeadingConstant
 BUILD SkewHilbert.SpectralEdge
 BUILD SkewHilbert.Endpoint
 BUILD SkewHilbert
+BUILD SkewHilbert.HilbertConcentration
+BUILD SkewHilbert.HilbertAngle
+BUILD SkewHilbert.SignRecursion
+BUILD SkewHilbert.SignOrder8
+BUILD SkewHilbert.SignOrder32
+BUILD SkewHilbert.SignOrder64
+BUILD SkewHilbert.SignOrder128
+BUILD SkewHilbert.SignMatrix
+BUILD SkewHilbert.SignRows
+BUILD SkewHilbert.SignArithmetic
+BUILD SkewHilbert.SignPivot
+BUILD SkewHilbert.SignSound
+BUILD SkewHilbert.SignForm
+BUILD SkewHilbert.SignNorm
+BUILD SkewHilbert.SignResults
+BUILD SkewHilbert.SignMinors
 BUILD Solution
 BUILD Audit
 AXIOMS SkewHilbertClaim.norm_limit [Classical.choice, Quot.sound, propext]
@@ -58,6 +74,16 @@ AXIOMS SkewHilbertClaim.part1 [Classical.choice, Quot.sound, propext]
 AXIOMS SkewHilbertClaim.part2 [Classical.choice, Quot.sound, propext]
 AXIOMS SkewHilbertClaim.part3 [Classical.choice, Quot.sound, propext]
 AXIOMS SkewHilbertClaim.part4 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.phase_speed [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.speed_min [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.center_variance [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.mass_away [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.concentration [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.contour_constant [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.constant_limit [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.fixed_angle_iff [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.all_minors [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.all_rows [Classical.choice, Quot.sound, propext]
 AXIOMS HilbertEdge.eigenvector [Classical.choice, Quot.sound, propext]
 AXIOMS HilbertEdge.moment_min [Classical.choice, Quot.sound, propext]
 AXIOMS HilbertEdge.strict_endpoint [Classical.choice, Quot.sound, propext]
@@ -203,9 +229,70 @@ AXIOMS OMA.solution [Classical.choice, Quot.sound, propext]
 AXIOMS HilbertEdge.imaginary [Classical.choice, Quot.sound, propext]
 AXIOMS HilbertEdge.top_eigenvalue [Classical.choice, Quot.sound, propext]
 AXIOMS HilbertEdge.eigenvalue_limit [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.angle_possible [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.angular_power [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.line_bound [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.angle_pos [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.jacobian_bound [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.below8 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.above8 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.below32 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.above32 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.below64 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.above64 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.below128 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.above128 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.diagonal [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.corner [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.translated [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.hermitian [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.reflected [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.reversed [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.cofactor [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.determinant_step [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.embed_zero [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.digits_cons [propext]
+AXIOMS HilbertEdge.FiniteSigns.zrev [Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.first_flux [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.shift_vector [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.shift_zero [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.leading_entry [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.first_row [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.embed_mix [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.embed_next [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.vector_step [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.shifted_residual [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.pivot_extend [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.lift_pivot [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.verify_sound [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.checked [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.determinant_sign [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.form_conj [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.at_pivot [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.form_sub [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.shorter [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.completion [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.positive_succ [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.positive_form [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.negative_witness [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.at_scale [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.real_form [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.norm_upper [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.norm_lower [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.decimals [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.signs8 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.row8 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.signs32 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.row32 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.signs64 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.row64 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.signs128 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.row128 [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.minor_pos [Classical.choice, Quot.sound, propext]
+AXIOMS HilbertEdge.FiniteSigns.signs_to_brackets [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 35 statements and checked 180 theorem dependencies.
+Lake.Check matched 45 statements and checked 251 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 14 fresh builds, 180 axiom reports, 35 statement comparisons and kernel replay.
+PASS 30 fresh builds, 251 axiom reports, 45 statement comparisons and kernel replay.

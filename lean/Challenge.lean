@@ -247,4 +247,104 @@ theorem part4 : ∀ ε : ℝ, 0 < ε → ∀ᶠ R : ℕ in atTop,
   sorry
 
 end SkewHilbertClaim
+
+namespace OMA.S_oeis_a076823
+def T (R : ℕ) : Matrix (Fin R) (Fin R) ℂ :=
+  fun m n => if m = n then 0 else 1 / ((m.val : ℂ) - (n.val : ℂ))
+
+def normT (R : ℕ) : ℝ :=
+  ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (n := Fin R) (T R)‖
+end OMA.S_oeis_a076823
+
+namespace HilbertEdge
+open Filter Complex
+open scoped Topology Real
+
+abbrev bump (x : ℝ) := x * (1-x)
+def osc (A x : ℝ) := exp (↑(A * (Real.log x - Real.log (1-x))) * I)
+def wave (m : ℕ) (A x : ℝ) := (bump x:ℂ)^m * osc A x
+def mass (n : ℕ) : ℝ := ∫ x in (0:ℝ)..1, bump x ^ n
+def tailMass (n : ℕ) (r : ℝ) :=
+  ∫ x in (0:ℝ)..1, {x : ℝ | r ≤ |x-1/2|}.indicator (fun t => bump t^n) x
+
+theorem phase_speed (A : ℝ) {x : ℝ} (hx : x ∈ Set.Ioo (0:ℝ) 1) :
+    HasDerivAt (fun t => A * (Real.log t - Real.log (1-t))) (A / bump x) x := by
+  sorry
+
+theorem speed_min {A x : ℝ} (ha : 0 < A) (hx : x ∈ Set.Ioo (0:ℝ) 1) :
+    4*A ≤ A / bump x ∧ (A / bump x = 4*A ↔ x = 1/2) := by
+  sorry
+
+theorem center_variance (n : ℕ) :
+    (∫ x in (0:ℝ)..1, (x-1/2)^2 * bump x^n) = mass n / (4*(2*(n:ℝ)+3)) := by
+  sorry
+
+theorem mass_away (n : ℕ) {r : ℝ} (hr : 0 < r) :
+    0 ≤ tailMass n r / mass n ∧
+    tailMass n r / mass n ≤ 1 / ((4*(2*(n:ℝ)+3))*r^2) := by
+  sorry
+
+theorem concentration {r : ℝ} (hr : 0 < r) :
+    Tendsto (fun m : ℕ => tailMass (2*m) r / mass (2*m)) atTop (𝓝 0) := by
+  sorry
+
+def angleConstant (m : ℕ) (p : ℝ) :=
+  (1 / Real.cos (p/2)^2)^(m+1) / Real.sin p
+
+theorem contour_constant (m : ℕ) {p : ℝ} (h0 : 0 < p) (hp : p < π)
+    (A k : ℝ) (hk : 0 ≤ k) :
+    ‖∫ x in (0:ℝ)..1, wave (m+1) A x * exp (I*k*x)‖ ≤
+      angleConstant (m+1) p * Real.exp (-(A*p))/(1+k) := by
+  sorry
+
+theorem constant_limit (m : ℕ) :
+    Tendsto (angleConstant m) (𝓝[<] π) atTop := by
+  sorry
+
+theorem fixed_angle_iff {a C : ℝ} (hc : 0 < C) :
+    (∃ p : ℝ, 0 < p ∧ p < π ∧
+      Tendsto (fun R : ℕ => (R:ℝ) * (C * Real.exp (-(a*Real.log R*p)))^2)
+        atTop (𝓝 0)) ↔ 1/(2*π) < a := by
+  sorry
+
+namespace FiniteSigns
+open OMA.S_oeis_a076823
+
+def sectionH (D L n : ℕ) : Matrix (Fin n) (Fin n) ℂ :=
+  fun i j => if i.val = j.val then D else -(I*L / ((i.val:ℂ)-j.val))
+
+def common (k w : ℕ) : ℕ :=
+  (List.range k).foldl (fun d i => Nat.lcm d (i+1)) (10^10 / Nat.gcd w (10^10))
+
+def diagNum (k w : ℕ) := (w * common k w) / (10^10)
+
+def minor (k w j : ℕ) :=
+  (sectionH (diagNum k w) (common k w) j).det
+
+def brackets (k w : ℕ) :=
+  (∀ j : ℕ, 0 < j → j ≤ k →
+      0 < (minor k w j).re ∧ (minor k w j).im = 0) ∧
+  (minor k w (k+1)).re < 0 ∧ (minor k w (k+1)).im = 0 ∧
+  (∀ j : ℕ, 0 < j → j ≤ k+1 →
+      0 < (minor k (w+1) j).re ∧ (minor k (w+1) j).im = 0)
+
+theorem all_minors :
+    brackets 7 23542933667 ∧ brackets 31 28958381750 ∧
+    brackets 63 30080543908 ∧ brackets 127 30697950660 := by
+  sorry
+
+def row (n : ℕ) (t g : ℝ) :=
+  t < normT n ∧ normT n < t + 1/10^10 ∧
+  g < n * (π - normT n) / Real.log n ∧
+  n * (π - normT n) / Real.log n < g + 1/10^6
+
+theorem all_rows :
+    row 8 2.3542933667 3.028887 ∧
+    row 32 2.8958381750 2.269112 ∧
+    row 64 3.0080543908 2.054986 ∧
+    row 128 3.0697950660 1.894071 := by
+  sorry
+
+end FiniteSigns
+end HilbertEdge
 end

@@ -1,5 +1,5 @@
 The sharp norm deficit of the finite skew Hilbert matrix
-Software and manuscript, version 1.1.0
+Software and manuscript, version 1.2.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The Lean development, computation programs, verification and build scripts,
@@ -32,3 +32,7 @@ spectral endpoint and equivalence of formulations. It sharpens the smoothing
 bound and adds a second finite check. This version adapts verification tools
 from Chen Yanxi's record-lattice-triangles (Apache-2.0, revision 462f4b1).
 OpenAI Codex (gpt-6.3-astra) assisted with this revision.
+
+Version 1.2.0 adds formal proofs of concentration, the angular threshold,
+the determinant signs and the decimal enclosures. OpenAI Codex
+(gpt-6.3-astra) assisted with this revision.

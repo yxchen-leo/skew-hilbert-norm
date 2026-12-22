@@ -7,8 +7,10 @@ authors:
 - family-names: Chen
   given-names: Yanxi
 type: software
-version: 1.1.0
-abstract: The sharp logarithmic deficit of the skew Hilbert matrix and the equivalent spectral statement.
+version: 1.2.0
+abstract: For the finite skew Hilbert matrix we prove that the Euclidean norm deficit is asymptotic to
+  (2/pi) log R / R. This is also the deficit of the upper imaginary endpoint. The Lean development includes
+  the limiting coefficient and strict enclosures of the norm and scaled deficit in four finite dimensions.
 keywords:
 - spectral theory
 - Hilbert inequality
@@ -21,8 +23,8 @@ preferred-citation:
   - family-names: Chen
     given-names: Yanxi
   year: 2026
-  notes: Manuscript revised 21 December 2026, version 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/skew-hilbert-norm/blob/v1.1.0/output/pdf/SkewHilbertNorm.pdf
+  notes: Manuscript revised 22 December 2026, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/skew-hilbert-norm/blob/v1.2.0/output/pdf/SkewHilbertNorm.pdf
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/skew-hilbert-norm
-date-released: '2026-12-21'
+date-released: '2026-12-22'

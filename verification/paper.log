@@ -1,9 +1,7 @@
-PASS tectonic SkewHilbertNorm.pdf (116639 bytes)
-No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic SkewHilbertNorm.pdf (116639 bytes)
+PASS tectonic SkewHilbertNorm.pdf (118345 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP SkewHilbertNorm-arXiv.zip 40 files SHA256 fcfb57415585049cf106f108303d4bf49b17070e0efa61d1f55f03a4bbbcea17
+ZIP SkewHilbertNorm-arXiv.zip 56 files SHA256 3f47842322f35b5d3e25f470dc9032de3557a98f49270d70bfc143b8b278d9b2
 
 Layout check using Poppler
 US Letter, 10 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
@@ -14,7 +12,7 @@ US Letter, 10 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 05  31.04  31.04  28.58  37.75
 06  31.04  30.69  28.58  44.80
 07  31.04  30.69  28.58  34.40
-08  31.04  30.87  28.58  50.27
-09  31.04  30.87  28.58  44.10
-10  31.04  30.69  28.58  150.11
+08  31.04  30.87  28.58  42.69
+09  31.04  30.69  28.58  35.81
+10  31.04  30.69  28.58  97.54
 All page margins passed, including the running heads and page numbers.

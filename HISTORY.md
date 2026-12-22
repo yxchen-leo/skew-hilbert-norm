@@ -1,5 +1,11 @@
 # Version history
 
+## Version 1.2.0 · 22 December 2026
+
+- Compute the exact second moment in Remark 3.3 and prove the fixed-angle criterion with the explicit contour constant.
+- Prove the signs of the leading minors at both endpoints in every row of the table. Check the exact divisions in Lean and derive the strict bounds for both columns.
+- Keep the two independent Python computations. Expand the comparison from 35 to 45 targets and the audit from 180 to 251 declarations.
+
 ## Version 1.1.0 · 21 December 2026
 
 - The revised paper distinguishes the norm, the largest imaginary part and the matrix in the OEIS sequence. It explains the two parameter limits and gives the finite intervals and their checks.

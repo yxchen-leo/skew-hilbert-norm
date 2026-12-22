@@ -14,6 +14,6 @@ In [Section 1](../paper/sections/01-norm-and-moment.tex), multiplying the skew m
 
 ## Spectral formulation and finite sections
 
-[SpectralEdge](../lean/SkewHilbert/SpectralEdge.lean) and [Endpoint](../lean/SkewHilbert/Endpoint.lean) relate the upper imaginary part to the operator norm. [Section 4](../paper/sections/04-verification.tex) gives separate finite checks for four sizes.
+[SpectralEdge](../lean/SkewHilbert/SpectralEdge.lean) and [Endpoint](../lean/SkewHilbert/Endpoint.lean) relate the upper imaginary part to the operator norm. [Section 4](../paper/sections/04-verification.tex) gives separate finite checks for four sizes. The proof of the limiting constant is independent of those checks. See [the leading minors](../lean/SkewHilbert/SignMinors.lean) and [both columns](../lean/SkewHilbert/SignResults.lean).
 
 [Theorem map](theorem-map.md) · [Paper](../output/pdf/SkewHilbertNorm.pdf)

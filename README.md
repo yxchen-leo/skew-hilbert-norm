@@ -1,6 +1,6 @@
 # The sharp norm deficit of the finite skew Hilbert matrix
 
-**Chen Yanxi** · Version 1.1.0 · 21 December 2026 · 10 pages
+**Chen Yanxi** · Version 1.2.0 · 22 December 2026 · 10 pages
 
 [Read the paper](output/pdf/SkewHilbertNorm.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/skew-hilbert-norm/releases)
 
@@ -16,14 +16,14 @@ Here $\log$ denotes the natural logarithm. The norm equals the largest singular 
 
 The conjecture in [Matthews, p. 1](http://www.numbertheory.org/PDFS/hilbert.pdf#page=1) is about the upper imaginary endpoint. The [OEIS A076823 comment](https://oeis.org/A076823) points to this problem. The sequence itself uses a different matrix.
 
-The [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/9355edad9bb8e73b85418d8e5b6e06df76b93b0e/statements/oeis-a076823.lean) asks for a positive constant in the norm asymptotic. The [Lean proof](lean/SkewHilbert/Endpoint.lean) identifies the two formulations and proves that the only possible constant is $2/\pi$. The [single-file proof](https://github.com/lefttosolve2/open-math-agents/pull/293679) was still under review on 21 December 2026.
+The [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/9355edad9bb8e73b85418d8e5b6e06df76b93b0e/statements/oeis-a076823.lean) asks for a positive constant in the norm asymptotic. The [Lean proof](lean/SkewHilbert/Endpoint.lean) identifies the two formulations and proves that the only possible constant is $2/\pi$. The [single-file proof](https://github.com/lefttosolve2/open-math-agents/pull/293679) is an earlier submission with its own review history.
 
 ## Reading the proof
 
 A [first moment](paper/sections/01-norm-and-moment.tex) represents the deficit. One-sided averaging limits concentration near the jump at zero. A vector sampled from a function with logarithmic phase gives the matching bound. The [outline](docs/proof-outline.md) gives the two estimates and their roles.
 
-- The [Lean comparison](lean/comparator.json) covers 35 statements, including all six numbered results in Sections 1 to 3. The [declaration index](docs/lean-index.md) links to the proofs and 145 additional checks. The [formalization metadata](formalization.yaml) records their scope.
-- Two [independent computations](computations/README.md) check the finite table in Section 4.1. The limit proof uses neither calculation.
+- The [Lean comparison](lean/comparator.json) covers 45 statements. It includes the concentration and angle threshold in Remark 3.3, all signs in (4.1) and both columns of the table. The [declaration index](docs/lean-index.md) links to the proofs and 206 additional checks. The [formalization metadata](formalization.yaml) records their scope.
+- At order 128 the scaled deficit still exceeds 1.89, far above its limiting value of about 0.637. The [Lean proof](lean/SkewHilbert/SignResults.lean) and two [independent programs](computations/README.md) verify all four printed rows. The proof of the limit uses no finite examples.
 - The [Palomar v1 entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000182&version=1) identifies the earlier three-statement snapshot.
 
 ## Reproduce the results
