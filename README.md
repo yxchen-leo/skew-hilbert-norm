@@ -24,7 +24,7 @@ A [first moment](paper/sections/01-norm-and-moment.tex) represents the deficit. 
 
 - The [Lean comparison](lean/comparator.json) covers 45 statements. It includes the concentration and angle threshold in Remark 3.3, all signs in (4.1) and both columns of the table. The [declaration index](docs/lean-index.md) links to the proofs and 206 additional checks. The [formalization metadata](formalization.yaml) records their scope.
 - At order 128 the scaled deficit still exceeds 1.89, far above its limiting value of about 0.637. The [Lean proof](lean/SkewHilbert/SignResults.lean) and two [independent programs](computations/README.md) verify all four printed rows. The proof of the limit uses no finite examples.
-- The [Palomar v1 entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000182&version=1) identifies the earlier three-statement snapshot.
+- [Palomar v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000182&version=2) records 45 statements at [commit `af3a9ec2`](https://github.com/yxchen-leo/skew-hilbert-norm/tree/af3a9ec2b8b7b963193aa5344453b39f6865e350). Their names match the comparison list above. The [Palomar v1 entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000182&version=1) identifies the earlier three-statement snapshot.
 
 ## Reproduce the results
 
